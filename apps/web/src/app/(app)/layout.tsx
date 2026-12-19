@@ -12,9 +12,9 @@ import { useApi } from "@/lib/useApi";
 
 const NAV: Array<[href: string, key: Key]> = [
   ["/tableau-de-bord", "nav.dashboard"],
-  ["/ventes", "nav.sales"],
-  ["/achats", "nav.purchases"],
   ["/produits", "nav.products"],
+  ["/achats", "nav.purchases"],
+  ["/ventes", "nav.sales"],
   ["/stock", "nav.stock"],
   ["/charges", "nav.expenses"],
   ["/comptabilite", "nav.accounting"],
