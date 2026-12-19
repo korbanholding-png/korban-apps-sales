@@ -7,8 +7,8 @@
   --line: #e3d9c6;
   --indigo: #2e3c8c;
   --indigo-soft: #eae3f3;
-  --blue: #1d5fc2;
-  --blue-soft: #e3eefc;
+  --blue: var(--indigo);
+  --blue-soft: #e6e9f6;
   --terracotta: #b4502a;
   --ok: #2f7a4f;
   --crit: #a3262a;
