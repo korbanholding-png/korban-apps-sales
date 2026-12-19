@@ -8,6 +8,16 @@ import { ProductsController } from "./products/products.controller.ts";
 import { SitesController } from "./sites/sites.controller.ts";
 import { StockController } from "./stock/stock.controller.ts";
 import { StockService } from "./stock/stock.service.ts";
+import { AccountingController } from "./accounting/accounting.controller.ts";
+import { AccountingService } from "./accounting/accounting.service.ts";
+import { ExpensesController } from "./expenses/expenses.controller.ts";
+import { PartiesController } from "./parties/parties.controller.ts";
+import { PurchasesController } from "./purchases/purchases.controller.ts";
+import { PurchasesService } from "./purchases/purchases.service.ts";
+import { ReportsController } from "./reports/reports.controller.ts";
+import { SalesController } from "./sales/sales.controller.ts";
+import { SalesService } from "./sales/sales.service.ts";
+import { TreasuryController } from "./treasury/treasury.controller.ts";
 
 const secret = process.env.JWT_SECRET;
 if (!secret || secret.length < 32) {
@@ -16,7 +26,10 @@ if (!secret || secret.length < 32) {
 
 @Module({
   imports: [JwtModule.register({ secret, signOptions: { expiresIn: "12h" } })],
-  controllers: [AuthController, SitesController, ProductsController, StockController],
-  providers: [PrismaService, StockService, { provide: APP_GUARD, useClass: TenantGuard }],
+  controllers: [
+    AuthController, SitesController, ProductsController, StockController, TreasuryController, PartiesController,
+    SalesController, PurchasesController, ExpensesController, AccountingController, ReportsController,
+  ],
+  providers: [PrismaService, StockService, AccountingService, SalesService, PurchasesService, { provide: APP_GUARD, useClass: TenantGuard }],
 })
 export class AppModule {}
