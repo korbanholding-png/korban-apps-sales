@@ -291,6 +291,9 @@ const fr = {
   "role.STOREKEEPER": "Magasinier",
   "role.CASHIER": "Caissier",
   "role.ACCOUNTANT": "Comptable",
+  "sso.opening": "Ouverture de votre espace Stock et caisse…",
+  "sso.missing": "Lien de connexion incomplet. Repassez par votre espace de planification financière.",
+  "sso.login": "Se connecter avec un compte Korban",
 } as const;
 
 export type Key = keyof typeof fr;
@@ -577,6 +580,9 @@ const en: Record<Key, string> = {
   "role.STOREKEEPER": "Storekeeper",
   "role.CASHIER": "Cashier",
   "role.ACCOUNTANT": "Accountant",
+  "sso.opening": "Opening your Stock and POS workspace…",
+  "sso.missing": "Incomplete sign-in link. Go back through your financial planning workspace.",
+  "sso.login": "Sign in with a Korban account",
 };
 
 const ar: Record<Key, string> = {
@@ -861,6 +867,9 @@ const ar: Record<Key, string> = {
   "role.STOREKEEPER": "أمين المخزن",
   "role.CASHIER": "أمين الصندوق",
   "role.ACCOUNTANT": "المحاسب",
+  "sso.opening": "جارٍ فتح مساحة المخزون والصندوق…",
+  "sso.missing": "رابط الدخول غير مكتمل. عُد عبر مساحة التخطيط المالي.",
+  "sso.login": "تسجيل الدخول بحساب كوربان",
 };
 
 const dictionaries: Record<Locale, Record<Key, string>> = { fr, en, ar };

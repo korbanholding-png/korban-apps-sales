@@ -1,3 +1,7 @@
+import { TRIAL_DAYS, TRIAL_PLAN } from "@korban/domain";
+import type { Prisma } from "../generated/prisma/client.ts";
+import type { FiscalRegime, Locale, PlanCode, Sector } from "../generated/prisma/enums.ts";
+
 /**
  * Paramétrage initial d'une entreprise : plan comptable de base, caisse principale,
  * catégories de charges avec leur compte SYSCOHADA par défaut, exercice civil en cours.
@@ -64,3 +68,64 @@ export const BASE_EXPENSE_CATEGORIES: Array<[name: string, account: string, vatB
   ["Frais Mobile Money", "6317", 0],
   ["Impôts et taxes", "641", 0],
 ];
+
+
+export interface NewCompany {
+  name: string;
+  sector: Sector;
+  fiscalRegime: FiscalRegime;
+  locale: Locale;
+  firstSiteName: string;
+  externalRef?: string;
+  /** Accès accordé par une plateforme partenaire ; sinon essai gratuit. */
+  access?: { plan: PlanCode; until: Date };
+}
+
+/** Crée une entreprise prête à l'emploi : site, caisse, plan comptable, catégories de charges, exercice. */
+export async function createCompany(tx: Prisma.TransactionClient, input: NewCompany) {
+  const year = new Date().getUTCFullYear();
+  const company = await tx.company.create({
+    data: {
+      name: input.name,
+      sector: input.sector,
+      fiscalRegime: input.fiscalRegime,
+      defaultLocale: input.locale,
+      externalRef: input.externalRef,
+      // Les microentreprises et l'entreprenant ne collectent pas la TVA.
+      vatSubject: input.fiscalRegime === "SIMPLIFIED" || input.fiscalRegime === "NORMAL",
+      accountingSystem: input.fiscalRegime === "ENTREPRENANT" ? "SMT" : "NORMAL",
+      ...(input.access
+        ? { plan: input.access.plan, subscriptionStatus: "ACTIVE" as const, currentPeriodEnd: input.access.until }
+        : { plan: TRIAL_PLAN, subscriptionStatus: "TRIALING" as const, trialEndsAt: new Date(Date.now() + TRIAL_DAYS * 86_400_000) }),
+    },
+  });
+  const site = await tx.site.create({
+    data: {
+      companyId: company.id,
+      name: input.firstSiteName,
+      type: input.sector === "PHARMACY" ? "PHARMACY" : input.sector === "WAREHOUSE" ? "WAREHOUSE" : "STORE",
+    },
+  });
+  await tx.treasuryAccount.create({
+    data: { companyId: company.id, siteId: site.id, kind: "CASH", name: `Caisse ${site.name}`, accountCode: "5711" },
+  });
+  await tx.ledgerAccount.createMany({
+    data: BASE_LEDGER.map(([code, label]) => ({
+      companyId: company.id, code, label, class: Number(code[0]), isSystem: true,
+    })),
+  });
+  await tx.expenseCategory.createMany({
+    data: BASE_EXPENSE_CATEGORIES.map(([name, accountCode, vatRateBp]) => ({
+      companyId: company.id, name, accountCode, vatRateBp,
+    })),
+  });
+  await tx.fiscalYear.create({
+    data: {
+      companyId: company.id,
+      startsOn: new Date(Date.UTC(year, 0, 1)),
+      endsOn: new Date(Date.UTC(year, 11, 31)),
+      lockedMonths: [],
+    },
+  });
+  return company;
+}

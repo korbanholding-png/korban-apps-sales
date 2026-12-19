@@ -42,6 +42,7 @@ export type CompanyMinAggregateOutputType = {
   valuationMethod: $Enums.ValuationMethod | null
   defaultLocale: $Enums.Locale | null
   createdAt: Date | null
+  externalRef: string | null
   plan: $Enums.PlanCode | null
   subscriptionStatus: $Enums.SubscriptionStatus | null
   trialEndsAt: Date | null
@@ -66,6 +67,7 @@ export type CompanyMaxAggregateOutputType = {
   valuationMethod: $Enums.ValuationMethod | null
   defaultLocale: $Enums.Locale | null
   createdAt: Date | null
+  externalRef: string | null
   plan: $Enums.PlanCode | null
   subscriptionStatus: $Enums.SubscriptionStatus | null
   trialEndsAt: Date | null
@@ -90,6 +92,7 @@ export type CompanyCountAggregateOutputType = {
   valuationMethod: number
   defaultLocale: number
   createdAt: number
+  externalRef: number
   plan: number
   subscriptionStatus: number
   trialEndsAt: number
@@ -116,6 +119,7 @@ export type CompanyMinAggregateInputType = {
   valuationMethod?: true
   defaultLocale?: true
   createdAt?: true
+  externalRef?: true
   plan?: true
   subscriptionStatus?: true
   trialEndsAt?: true
@@ -140,6 +144,7 @@ export type CompanyMaxAggregateInputType = {
   valuationMethod?: true
   defaultLocale?: true
   createdAt?: true
+  externalRef?: true
   plan?: true
   subscriptionStatus?: true
   trialEndsAt?: true
@@ -164,6 +169,7 @@ export type CompanyCountAggregateInputType = {
   valuationMethod?: true
   defaultLocale?: true
   createdAt?: true
+  externalRef?: true
   plan?: true
   subscriptionStatus?: true
   trialEndsAt?: true
@@ -261,6 +267,7 @@ export type CompanyGroupByOutputType = {
   valuationMethod: $Enums.ValuationMethod
   defaultLocale: $Enums.Locale
   createdAt: Date
+  externalRef: string | null
   plan: $Enums.PlanCode
   subscriptionStatus: $Enums.SubscriptionStatus
   trialEndsAt: Date | null
@@ -306,6 +313,7 @@ export type CompanyWhereInput = {
   valuationMethod?: Prisma.EnumValuationMethodFilter<"Company"> | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFilter<"Company"> | $Enums.Locale
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
+  externalRef?: Prisma.StringNullableFilter<"Company"> | string | null
   plan?: Prisma.EnumPlanCodeFilter<"Company"> | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFilter<"Company"> | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.DateTimeNullableFilter<"Company"> | Date | string | null
@@ -349,6 +357,7 @@ export type CompanyOrderByWithRelationInput = {
   valuationMethod?: Prisma.SortOrder
   defaultLocale?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  externalRef?: Prisma.SortOrderInput | Prisma.SortOrder
   plan?: Prisma.SortOrder
   subscriptionStatus?: Prisma.SortOrder
   trialEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -376,6 +385,7 @@ export type CompanyOrderByWithRelationInput = {
 
 export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  externalRef?: string
   AND?: Prisma.CompanyWhereInput | Prisma.CompanyWhereInput[]
   OR?: Prisma.CompanyWhereInput[]
   NOT?: Prisma.CompanyWhereInput | Prisma.CompanyWhereInput[]
@@ -418,7 +428,7 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   sequences?: Prisma.DocumentSequenceListRelationFilter
   translations?: Prisma.TranslationOverrideListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
-}, "id">
+}, "id" | "externalRef">
 
 export type CompanyOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -438,6 +448,7 @@ export type CompanyOrderByWithAggregationInput = {
   valuationMethod?: Prisma.SortOrder
   defaultLocale?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  externalRef?: Prisma.SortOrderInput | Prisma.SortOrder
   plan?: Prisma.SortOrder
   subscriptionStatus?: Prisma.SortOrder
   trialEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -468,6 +479,7 @@ export type CompanyScalarWhereWithAggregatesInput = {
   valuationMethod?: Prisma.EnumValuationMethodWithAggregatesFilter<"Company"> | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleWithAggregatesFilter<"Company"> | $Enums.Locale
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Company"> | Date | string
+  externalRef?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
   plan?: Prisma.EnumPlanCodeWithAggregatesFilter<"Company"> | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusWithAggregatesFilter<"Company"> | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Company"> | Date | string | null
@@ -492,6 +504,7 @@ export type CompanyCreateInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -535,6 +548,7 @@ export type CompanyUncheckedCreateInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -578,6 +592,7 @@ export type CompanyUpdateInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -621,6 +636,7 @@ export type CompanyUncheckedUpdateInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -664,6 +680,7 @@ export type CompanyCreateManyInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -688,6 +705,7 @@ export type CompanyUpdateManyMutationInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -712,6 +730,7 @@ export type CompanyUncheckedUpdateManyInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -736,6 +755,7 @@ export type CompanyCountOrderByAggregateInput = {
   valuationMethod?: Prisma.SortOrder
   defaultLocale?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  externalRef?: Prisma.SortOrder
   plan?: Prisma.SortOrder
   subscriptionStatus?: Prisma.SortOrder
   trialEndsAt?: Prisma.SortOrder
@@ -760,6 +780,7 @@ export type CompanyMaxOrderByAggregateInput = {
   valuationMethod?: Prisma.SortOrder
   defaultLocale?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  externalRef?: Prisma.SortOrder
   plan?: Prisma.SortOrder
   subscriptionStatus?: Prisma.SortOrder
   trialEndsAt?: Prisma.SortOrder
@@ -784,6 +805,7 @@ export type CompanyMinOrderByAggregateInput = {
   valuationMethod?: Prisma.SortOrder
   defaultLocale?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  externalRef?: Prisma.SortOrder
   plan?: Prisma.SortOrder
   subscriptionStatus?: Prisma.SortOrder
   trialEndsAt?: Prisma.SortOrder
@@ -1131,6 +1153,7 @@ export type CompanyCreateWithoutSubscriptionPaymentsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -1173,6 +1196,7 @@ export type CompanyUncheckedCreateWithoutSubscriptionPaymentsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -1231,6 +1255,7 @@ export type CompanyUpdateWithoutSubscriptionPaymentsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1273,6 +1298,7 @@ export type CompanyUncheckedUpdateWithoutSubscriptionPaymentsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1315,6 +1341,7 @@ export type CompanyCreateWithoutMembershipsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -1357,6 +1384,7 @@ export type CompanyUncheckedCreateWithoutMembershipsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -1415,6 +1443,7 @@ export type CompanyUpdateWithoutMembershipsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1457,6 +1486,7 @@ export type CompanyUncheckedUpdateWithoutMembershipsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1499,6 +1529,7 @@ export type CompanyCreateWithoutSitesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -1541,6 +1572,7 @@ export type CompanyUncheckedCreateWithoutSitesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -1599,6 +1631,7 @@ export type CompanyUpdateWithoutSitesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1641,6 +1674,7 @@ export type CompanyUncheckedUpdateWithoutSitesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1683,6 +1717,7 @@ export type CompanyCreateWithoutCategoriesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -1725,6 +1760,7 @@ export type CompanyUncheckedCreateWithoutCategoriesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -1783,6 +1819,7 @@ export type CompanyUpdateWithoutCategoriesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1825,6 +1862,7 @@ export type CompanyUncheckedUpdateWithoutCategoriesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1867,6 +1905,7 @@ export type CompanyCreateWithoutProductsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -1909,6 +1948,7 @@ export type CompanyUncheckedCreateWithoutProductsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -1967,6 +2007,7 @@ export type CompanyUpdateWithoutProductsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2009,6 +2050,7 @@ export type CompanyUncheckedUpdateWithoutProductsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2051,6 +2093,7 @@ export type CompanyCreateWithoutStockMovementsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -2093,6 +2136,7 @@ export type CompanyUncheckedCreateWithoutStockMovementsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -2151,6 +2195,7 @@ export type CompanyUpdateWithoutStockMovementsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2193,6 +2238,7 @@ export type CompanyUncheckedUpdateWithoutStockMovementsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2235,6 +2281,7 @@ export type CompanyCreateWithoutCustomersInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -2277,6 +2324,7 @@ export type CompanyUncheckedCreateWithoutCustomersInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -2335,6 +2383,7 @@ export type CompanyUpdateWithoutCustomersInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2377,6 +2426,7 @@ export type CompanyUncheckedUpdateWithoutCustomersInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2419,6 +2469,7 @@ export type CompanyCreateWithoutSuppliersInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -2461,6 +2512,7 @@ export type CompanyUncheckedCreateWithoutSuppliersInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -2519,6 +2571,7 @@ export type CompanyUpdateWithoutSuppliersInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2561,6 +2614,7 @@ export type CompanyUncheckedUpdateWithoutSuppliersInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2603,6 +2657,7 @@ export type CompanyCreateWithoutTreasuryAccountsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -2645,6 +2700,7 @@ export type CompanyUncheckedCreateWithoutTreasuryAccountsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -2703,6 +2759,7 @@ export type CompanyUpdateWithoutTreasuryAccountsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2745,6 +2802,7 @@ export type CompanyUncheckedUpdateWithoutTreasuryAccountsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2787,6 +2845,7 @@ export type CompanyCreateWithoutSalesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -2829,6 +2888,7 @@ export type CompanyUncheckedCreateWithoutSalesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -2887,6 +2947,7 @@ export type CompanyUpdateWithoutSalesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2929,6 +2990,7 @@ export type CompanyUncheckedUpdateWithoutSalesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2971,6 +3033,7 @@ export type CompanyCreateWithoutPurchasesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3013,6 +3076,7 @@ export type CompanyUncheckedCreateWithoutPurchasesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3071,6 +3135,7 @@ export type CompanyUpdateWithoutPurchasesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3113,6 +3178,7 @@ export type CompanyUncheckedUpdateWithoutPurchasesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3155,6 +3221,7 @@ export type CompanyCreateWithoutExpenseCategoriesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3197,6 +3264,7 @@ export type CompanyUncheckedCreateWithoutExpenseCategoriesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3255,6 +3323,7 @@ export type CompanyUpdateWithoutExpenseCategoriesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3297,6 +3366,7 @@ export type CompanyUncheckedUpdateWithoutExpenseCategoriesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3339,6 +3409,7 @@ export type CompanyCreateWithoutExpensesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3381,6 +3452,7 @@ export type CompanyUncheckedCreateWithoutExpensesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3439,6 +3511,7 @@ export type CompanyUpdateWithoutExpensesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3481,6 +3554,7 @@ export type CompanyUncheckedUpdateWithoutExpensesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3523,6 +3597,7 @@ export type CompanyCreateWithoutLedgerAccountsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3565,6 +3640,7 @@ export type CompanyUncheckedCreateWithoutLedgerAccountsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3623,6 +3699,7 @@ export type CompanyUpdateWithoutLedgerAccountsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3665,6 +3742,7 @@ export type CompanyUncheckedUpdateWithoutLedgerAccountsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3707,6 +3785,7 @@ export type CompanyCreateWithoutFiscalYearsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3749,6 +3828,7 @@ export type CompanyUncheckedCreateWithoutFiscalYearsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3807,6 +3887,7 @@ export type CompanyUpdateWithoutFiscalYearsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3849,6 +3930,7 @@ export type CompanyUncheckedUpdateWithoutFiscalYearsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3891,6 +3973,7 @@ export type CompanyCreateWithoutJournalEntriesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3933,6 +4016,7 @@ export type CompanyUncheckedCreateWithoutJournalEntriesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -3991,6 +4075,7 @@ export type CompanyUpdateWithoutJournalEntriesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4033,6 +4118,7 @@ export type CompanyUncheckedUpdateWithoutJournalEntriesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4075,6 +4161,7 @@ export type CompanyCreateWithoutSequencesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -4117,6 +4204,7 @@ export type CompanyUncheckedCreateWithoutSequencesInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -4175,6 +4263,7 @@ export type CompanyUpdateWithoutSequencesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4217,6 +4306,7 @@ export type CompanyUncheckedUpdateWithoutSequencesInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4259,6 +4349,7 @@ export type CompanyCreateWithoutTranslationsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -4301,6 +4392,7 @@ export type CompanyUncheckedCreateWithoutTranslationsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -4359,6 +4451,7 @@ export type CompanyUpdateWithoutTranslationsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4401,6 +4494,7 @@ export type CompanyUncheckedUpdateWithoutTranslationsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4443,6 +4537,7 @@ export type CompanyCreateWithoutAuditLogsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -4485,6 +4580,7 @@ export type CompanyUncheckedCreateWithoutAuditLogsInput = {
   valuationMethod?: $Enums.ValuationMethod
   defaultLocale?: $Enums.Locale
   createdAt?: Date | string
+  externalRef?: string | null
   plan?: $Enums.PlanCode
   subscriptionStatus?: $Enums.SubscriptionStatus
   trialEndsAt?: Date | string | null
@@ -4543,6 +4639,7 @@ export type CompanyUpdateWithoutAuditLogsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4585,6 +4682,7 @@ export type CompanyUncheckedUpdateWithoutAuditLogsInput = {
   valuationMethod?: Prisma.EnumValuationMethodFieldUpdateOperationsInput | $Enums.ValuationMethod
   defaultLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   plan?: Prisma.EnumPlanCodeFieldUpdateOperationsInput | $Enums.PlanCode
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4820,6 +4918,7 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   valuationMethod?: boolean
   defaultLocale?: boolean
   createdAt?: boolean
+  externalRef?: boolean
   plan?: boolean
   subscriptionStatus?: boolean
   trialEndsAt?: boolean
@@ -4864,6 +4963,7 @@ export type CompanySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   valuationMethod?: boolean
   defaultLocale?: boolean
   createdAt?: boolean
+  externalRef?: boolean
   plan?: boolean
   subscriptionStatus?: boolean
   trialEndsAt?: boolean
@@ -4888,6 +4988,7 @@ export type CompanySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   valuationMethod?: boolean
   defaultLocale?: boolean
   createdAt?: boolean
+  externalRef?: boolean
   plan?: boolean
   subscriptionStatus?: boolean
   trialEndsAt?: boolean
@@ -4912,13 +5013,14 @@ export type CompanySelectScalar = {
   valuationMethod?: boolean
   defaultLocale?: boolean
   createdAt?: boolean
+  externalRef?: boolean
   plan?: boolean
   subscriptionStatus?: boolean
   trialEndsAt?: boolean
   currentPeriodEnd?: boolean
 }
 
-export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "legalName" | "taxId" | "tradeRegister" | "address" | "phone" | "country" | "currency" | "sector" | "fiscalRegime" | "accountingSystem" | "vatSubject" | "inventoryMethod" | "valuationMethod" | "defaultLocale" | "createdAt" | "plan" | "subscriptionStatus" | "trialEndsAt" | "currentPeriodEnd", ExtArgs["result"]["company"]>
+export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "legalName" | "taxId" | "tradeRegister" | "address" | "phone" | "country" | "currency" | "sector" | "fiscalRegime" | "accountingSystem" | "vatSubject" | "inventoryMethod" | "valuationMethod" | "defaultLocale" | "createdAt" | "externalRef" | "plan" | "subscriptionStatus" | "trialEndsAt" | "currentPeriodEnd", ExtArgs["result"]["company"]>
 export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subscriptionPayments?: boolean | Prisma.Company$subscriptionPaymentsArgs<ExtArgs>
   memberships?: boolean | Prisma.Company$membershipsArgs<ExtArgs>
@@ -4985,6 +5087,10 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     valuationMethod: $Enums.ValuationMethod
     defaultLocale: $Enums.Locale
     createdAt: Date
+    /**
+     * Identifiant chez une plateforme partenaire (connexion unique), ex. « pfci:42 ».
+     */
+    externalRef: string | null
     /**
      * Abonnement SaaS (offres et limites : packages/domain/src/plans.ts).
      */
@@ -5451,6 +5557,7 @@ export interface CompanyFieldRefs {
   readonly valuationMethod: Prisma.FieldRef<"Company", 'ValuationMethod'>
   readonly defaultLocale: Prisma.FieldRef<"Company", 'Locale'>
   readonly createdAt: Prisma.FieldRef<"Company", 'DateTime'>
+  readonly externalRef: Prisma.FieldRef<"Company", 'String'>
   readonly plan: Prisma.FieldRef<"Company", 'PlanCode'>
   readonly subscriptionStatus: Prisma.FieldRef<"Company", 'SubscriptionStatus'>
   readonly trialEndsAt: Prisma.FieldRef<"Company", 'DateTime'>

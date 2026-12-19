@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Company: 'Company',
+  SsoNonce: 'SsoNonce',
   SubscriptionPayment: 'SubscriptionPayment',
   User: 'User',
   Membership: 'Membership',
@@ -118,6 +119,7 @@ export const CompanyScalarFieldEnum = {
   valuationMethod: 'valuationMethod',
   defaultLocale: 'defaultLocale',
   createdAt: 'createdAt',
+  externalRef: 'externalRef',
   plan: 'plan',
   subscriptionStatus: 'subscriptionStatus',
   trialEndsAt: 'trialEndsAt',
@@ -125,6 +127,14 @@ export const CompanyScalarFieldEnum = {
 } as const
 
 export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum]
+
+
+export const SsoNonceScalarFieldEnum = {
+  jti: 'jti',
+  expiresAt: 'expiresAt'
+} as const
+
+export type SsoNonceScalarFieldEnum = (typeof SsoNonceScalarFieldEnum)[keyof typeof SsoNonceScalarFieldEnum]
 
 
 export const SubscriptionPaymentScalarFieldEnum = {
@@ -150,7 +160,8 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   fullName: 'fullName',
   locale: 'locale',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  externalRef: 'externalRef'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

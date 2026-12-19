@@ -70,6 +70,9 @@ model Company {
   defaultLocale    Locale           @default(fr)
   createdAt        DateTime         @default(now())
 
+  /// Identifiant chez une plateforme partenaire (connexion unique), ex. « pfci:42 ».
+  externalRef      String?          @unique
+
   /// Abonnement SaaS (offres et limites : packages/domain/src/plans.ts).
   plan               PlanCode           @default(PRO)
   subscriptionStatus SubscriptionStatus @default(TRIALING)
@@ -110,6 +113,14 @@ enum SubscriptionStatus {
   CANCELED
 }
 
+/// Jetons de connexion unique déjà utilisés (anti-rejeu), purgés après expiration.
+model SsoNonce {
+  jti       String   @id
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
 /// Paiement d'abonnement enregistré par l'éditeur (Mobile Money, virement…).
 model SubscriptionPayment {
   id          String   @id @default(uuid())
@@ -143,6 +154,8 @@ model User {
   fullName     String
   locale       Locale?
   createdAt    DateTime     @default(now())
+  /// Identifiant chez une plateforme partenaire (connexion unique).
+  externalRef  String?      @unique
   memberships  Membership[]
 }
 
