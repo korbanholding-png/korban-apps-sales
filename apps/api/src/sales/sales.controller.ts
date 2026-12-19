@@ -15,6 +15,8 @@ const SaleSchema = z.object({
   lines: z.array(z.object({
     productId: z.uuid(),
     quantity: z.number().positive(),
+    /** Conditionnement vendu (ex. « carton ») ; par défaut l'unité de base. */
+    unit: z.string().min(1).optional(),
     unitPrice: z.number().int().nonnegative().optional(),
     discount: z.number().int().nonnegative().optional(),
     lotNumber: z.string().optional(),

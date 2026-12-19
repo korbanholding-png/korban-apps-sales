@@ -225,6 +225,9 @@ model UnitConversion {
   unit      String // ex. « carton »
   factor    Decimal @db.Decimal(18, 3) // nombre d'unités de base
   barcode   String?
+  /// Prix d'achat et de vente propres au conditionnement (sinon prix unitaire × contenance).
+  purchasePrice BigInt?
+  salePrice     BigInt?
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@unique([productId, unit])
@@ -443,8 +446,10 @@ model SaleLine {
   productId String?
   lotId     String?
   label     String
+  /// Quantité dans le conditionnement vendu (unit) ; stock sorti = quantity × factor unités de base.
   quantity  Decimal @db.Decimal(18, 3)
   unit      String  @default("pièce")
+  factor    Decimal @default(1) @db.Decimal(18, 3)
   unitPrice BigInt
   discount  BigInt  @default(0)
   vatRateBp Int
@@ -517,8 +522,11 @@ model PurchaseLine {
   purchaseId       String
   productId        String
   lotId            String?
+  /// Quantités et coût exprimés dans le conditionnement acheté (unit) ; stock entré = quantité × factor.
   quantityOrdered  Decimal  @db.Decimal(18, 3)
   quantityReceived Decimal  @default(0) @db.Decimal(18, 3)
+  unit             String   @default("pièce")
+  factor           Decimal  @default(1) @db.Decimal(18, 3)
   unitCost         BigInt
   vatRateBp        Int
   purchase         Purchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)

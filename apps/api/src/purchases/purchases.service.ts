@@ -4,6 +4,7 @@ import { AccountingService } from "../accounting/accounting.service.ts";
 import { PrismaService } from "../common/prisma.service.ts";
 import { nextNumber } from "../common/sequences.ts";
 import { assertSiteAccess, type TenantContext } from "../common/tenant.ts";
+import { resolvePack, round3 } from "../products/packaging.ts";
 import { StockService } from "../stock/stock.service.ts";
 
 export interface PurchaseRequest {
@@ -12,7 +13,7 @@ export interface PurchaseRequest {
   supplierRef?: string;
   freightHt?: number;
   customsDuties?: number;
-  lines: Array<{ productId: string; quantity: number; unitCost: number; vatRateBp?: number }>;
+  lines: Array<{ productId: string; quantity: number; unitCost?: number; unit?: string; vatRateBp?: number }>;
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -32,12 +33,17 @@ export class PurchasesService {
       if (req.supplierId && !(await tx.supplier.findFirst({ where: { id: req.supplierId, companyId: t.companyId } }))) {
         throw new NotFoundException("Fournisseur introuvable");
       }
-      const products = await tx.product.findMany({ where: { companyId: t.companyId, id: { in: req.lines.map((l) => l.productId) } } });
+      const products = await tx.product.findMany({
+        where: { companyId: t.companyId, id: { in: req.lines.map((l) => l.productId) } },
+        include: { units: true },
+      });
       const byId = new Map(products.map((p) => [p.id, p]));
+      // Quantité et coût dans le conditionnement acheté (ex. 2 cartons à 2 900 F).
       const lines = req.lines.map((l) => {
         const p = byId.get(l.productId);
         if (!p) throw new NotFoundException(`Produit ${l.productId} introuvable`);
-        return { ...l, vatRateBp: l.vatRateBp ?? p.vatRateBp };
+        const pack = resolvePack(p, l.unit);
+        return { ...l, unit: pack.unit, factor: pack.factor, unitCost: l.unitCost ?? pack.purchasePrice, vatRateBp: l.vatRateBp ?? p.vatRateBp };
       });
       const totalHt = lines.reduce((s, l) => s + roundXof(l.quantity * l.unitCost), 0);
       const totalVat = lines.reduce((s, l) => s + roundXof((roundXof(l.quantity * l.unitCost) * l.vatRateBp) / 10000), 0);
@@ -48,7 +54,7 @@ export class PurchasesService {
           companyId: t.companyId, siteId: req.siteId, supplierId: req.supplierId ?? null, supplierRef: req.supplierRef ?? null,
           number, status: "ORDERED", freightHt: BigInt(req.freightHt ?? 0), customsDuties: BigInt(req.customsDuties ?? 0),
           totalHt: BigInt(totalHt), totalVat: BigInt(totalVat), totalTtc: BigInt(totalHt + totalVat), createdById: t.userId,
-          lines: { create: lines.map((l) => ({ productId: l.productId, quantityOrdered: l.quantity, unitCost: BigInt(l.unitCost), vatRateBp: l.vatRateBp })) },
+          lines: { create: lines.map((l) => ({ productId: l.productId, quantityOrdered: l.quantity, unit: l.unit, factor: l.factor, unitCost: BigInt(l.unitCost), vatRateBp: l.vatRateBp })) },
         },
         include: { lines: true },
       });
@@ -90,9 +96,10 @@ export class PurchasesService {
         // Quote-part des frais accessoires au prorata de la valeur, pour un coût d'entrée complet.
         const share = (x.ht / goodsHt) * (freight + duties + (recoverable ? 0 : vatFreight));
         const cost = x.ht + share + (recoverable ? 0 : x.vat);
+        // Le stock entre en unités de base : 1 carton de 15 = 15 pièces, au coût exact du carton.
         await this.stock.apply(tx, t, {
-          siteId: purchase.siteId, productId: x.line.productId, type: "RECEIPT", quantity: x.r.quantity,
-          unitCost: roundXof(cost / x.r.quantity), lotNumber: x.r.lotNumber, expiryDate: x.r.expiryDate,
+          siteId: purchase.siteId, productId: x.line.productId, type: "RECEIPT", quantity: round3(x.r.quantity * Number(x.line.factor)),
+          totalCost: cost, lotNumber: x.r.lotNumber, expiryDate: x.r.expiryDate,
           sourceType: "Purchase", sourceId: purchase.id,
         });
         await tx.purchaseLine.update({ where: { id: x.line.id }, data: { quantityReceived: { increment: x.r.quantity } } });
@@ -138,7 +145,7 @@ export class PurchasesService {
       where: { id, companyId: t.companyId },
       include: {
         supplier: true, site: { select: { name: true } },
-        lines: { include: { product: { select: { name: true, sku: true, trackLots: true } } } },
+        lines: { include: { product: { select: { name: true, sku: true, trackLots: true, baseUnit: true } } } },
       },
     });
     if (!purchase) throw new NotFoundException("Achat introuvable");

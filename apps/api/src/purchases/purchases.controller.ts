@@ -13,7 +13,7 @@ const OrderSchema = z.object({
   freightHt: money.optional(),
   customsDuties: money.optional(),
   lines: z.array(z.object({
-    productId: z.uuid(), quantity: z.number().positive(), unitCost: money, vatRateBp: z.number().int().min(0).max(10000).optional(),
+    productId: z.uuid(), quantity: z.number().positive(), unit: z.string().min(1).optional(), unitCost: money.optional(), vatRateBp: z.number().int().min(0).max(10000).optional(),
   })).min(1),
 });
 

@@ -515,14 +515,6 @@ export type CashSessionUncheckedUpdateManyWithoutSiteNestedInput = {
   deleteMany?: Prisma.CashSessionScalarWhereInput | Prisma.CashSessionScalarWhereInput[]
 }
 
-export type NullableBigIntFieldUpdateOperationsInput = {
-  set?: bigint | number | null
-  increment?: bigint | number
-  decrement?: bigint | number
-  multiply?: bigint | number
-  divide?: bigint | number
-}
-
 export type CashSessionCreateNestedOneWithoutSalesInput = {
   create?: Prisma.XOR<Prisma.CashSessionCreateWithoutSalesInput, Prisma.CashSessionUncheckedCreateWithoutSalesInput>
   connectOrCreate?: Prisma.CashSessionCreateOrConnectWithoutSalesInput

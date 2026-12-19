@@ -6,11 +6,12 @@ import { api } from "@/lib/api";
 import { date, money, qty } from "@/lib/format";
 import { useI18n, type Key } from "@/lib/i18n";
 import { useApi } from "@/lib/useApi";
+import { unitLabel } from "@/lib/units";
 import { STATUS_BADGE, type PurchaseRow } from "../page";
 
 interface Purchase extends PurchaseRow {
   freightHt: number; customsDuties: number; totalVat: number;
-  lines: Array<{ id: string; quantityOrdered: string; quantityReceived: string; unitCost: number; vatRateBp: number; product: { name: string; sku: string; trackLots: boolean } }>;
+  lines: Array<{ id: string; quantityOrdered: string; quantityReceived: string; unit: string; factor: string; unitCost: number; vatRateBp: number; product: { name: string; sku: string; trackLots: boolean; baseUnit: string } }>;
 }
 interface Treasury { id: string; name: string; kind: string }
 
@@ -79,9 +80,12 @@ export default function PurchasePage() {
                 const left = Number(l.quantityOrdered) - Number(l.quantityReceived);
                 return (
                   <tr key={l.id}>
-                    <td><strong>{l.product.name}</strong> <span className="muted num">{l.product.sku}</span></td>
-                    <td className="end num">{qty(l.quantityOrdered, locale)}</td>
-                    <td className="end num">{qty(l.quantityReceived, locale)}</td>
+                    <td>
+                      <strong>{l.product.name}</strong> <span className="muted num">{l.product.sku}</span>
+                      {Number(l.factor) !== 1 && <div className="muted" style={{ fontSize: 13 }}>1 {unitLabel(l.unit, locale)} = {Number(l.factor)} {unitLabel(l.product.baseUnit, locale)}</div>}
+                    </td>
+                    <td className="end num">{qty(l.quantityOrdered, locale)} {unitLabel(l.unit, locale)}</td>
+                    <td className="end num">{qty(l.quantityReceived, locale)} {unitLabel(l.unit, locale)}</td>
                     <td className="end num">{money(l.unitCost, locale)}</td>
                     {open.length > 0 && (left > 0 ? (
                       <>

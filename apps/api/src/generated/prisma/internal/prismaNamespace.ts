@@ -2812,7 +2812,9 @@ export const UnitConversionScalarFieldEnum = {
   productId: 'productId',
   unit: 'unit',
   factor: 'factor',
-  barcode: 'barcode'
+  barcode: 'barcode',
+  purchasePrice: 'purchasePrice',
+  salePrice: 'salePrice'
 } as const
 
 export type UnitConversionScalarFieldEnum = (typeof UnitConversionScalarFieldEnum)[keyof typeof UnitConversionScalarFieldEnum]
@@ -2954,6 +2956,7 @@ export const SaleLineScalarFieldEnum = {
   label: 'label',
   quantity: 'quantity',
   unit: 'unit',
+  factor: 'factor',
   unitPrice: 'unitPrice',
   discount: 'discount',
   vatRateBp: 'vatRateBp',
@@ -3005,6 +3008,8 @@ export const PurchaseLineScalarFieldEnum = {
   lotId: 'lotId',
   quantityOrdered: 'quantityOrdered',
   quantityReceived: 'quantityReceived',
+  unit: 'unit',
+  factor: 'factor',
   unitCost: 'unitCost',
   vatRateBp: 'vatRateBp'
 } as const

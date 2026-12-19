@@ -9,6 +9,7 @@ import { date, money } from "@/lib/format";
 import { useI18n, type Key } from "@/lib/i18n";
 import { useApi } from "@/lib/useApi";
 import type { Product } from "../produits/page";
+import { packsOf, unitLabel } from "@/lib/units";
 
 export interface PurchaseRow {
   id: string; number: string; status: string; orderedAt: string; supplierRef: string | null;
@@ -69,14 +70,14 @@ export default function PurchasesPage() {
   );
 }
 
-interface DraftLine { productId: string; quantity: string; unitCost: string }
+interface DraftLine { productId: string; unit: string; quantity: string; unitCost: string }
 
 function PurchaseForm({ onDone, onCancel }: { onDone: () => void; onCancel: () => void }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { data: sites } = useApi<Site[]>("/sites");
   const { data: suppliers, reload: reloadSuppliers } = useApi<Supplier[]>("/suppliers");
   const { data: products } = useApi<Product[]>("/products");
-  const [lines, setLines] = useState<DraftLine[]>([{ productId: "", quantity: "", unitCost: "" }]);
+  const [lines, setLines] = useState<DraftLine[]>([{ productId: "", unit: "", quantity: "", unitCost: "" }]);
   const [supplierId, setSupplierId] = useState("");
   const [newSupplier, setNewSupplier] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -98,7 +99,7 @@ function PurchaseForm({ onDone, onCancel }: { onDone: () => void; onCancel: () =
         body: {
           siteId: f.get("siteId"), supplierId: supplierId || undefined, supplierRef: f.get("supplierRef") || undefined,
           freightHt: Number(f.get("freightHt") || 0), customsDuties: Number(f.get("customsDuties") || 0),
-          lines: lines.filter((l) => l.productId).map((l) => ({ productId: l.productId, quantity: Number(l.quantity), unitCost: Number(l.unitCost) })),
+          lines: lines.filter((l) => l.productId).map((l) => ({ productId: l.productId, unit: l.unit || undefined, quantity: Number(l.quantity), unitCost: Number(l.unitCost) })),
         },
       });
       onDone();
@@ -127,25 +128,47 @@ function PurchaseForm({ onDone, onCancel }: { onDone: () => void; onCancel: () =
         <label>{t("pur.supplierRef")}<input name="supplierRef" /></label>
       </div>
       <table>
-        <thead><tr><th>{t("prod.name")}</th><th className="end">{t("common.quantity")}</th><th className="end">{t("pur.unitCost")}</th><th /></tr></thead>
+        <thead><tr><th>{t("prod.name")}</th><th>{t("prod.packUnit")}</th><th className="end">{t("common.quantity")}</th><th className="end">{t("pur.unitCost")}</th><th className="end">{t("prod.baseUnit")}</th><th /></tr></thead>
         <tbody>
           {lines.map((l, i) => (
             <tr key={i}>
               <td>
                 <select value={l.productId} required={i === 0} style={{ width: "100%" }}
-                  onChange={(e) => setLine(i, { productId: e.target.value, unitCost: l.unitCost || String(products?.find((p) => p.id === e.target.value)?.purchasePrice ?? "") })}>
+                  onChange={(e) => {
+                    const p = products?.find((x) => x.id === e.target.value);
+                    // Par défaut le plus grand conditionnement (on achète au carton), avec son prix.
+                    const pk = p ? packsOf(p).at(-1)! : null;
+                    setLine(i, { productId: e.target.value, unit: pk?.unit ?? "", unitCost: pk ? String(pk.purchasePrice) : "" });
+                  }}>
                   <option value="">—</option>
                   {products?.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
                 </select>
               </td>
+              <td>
+                <select value={l.unit} disabled={!l.productId} onChange={(e) => {
+                  const pk = packsOf(products!.find((x) => x.id === l.productId)!).find((x) => x.unit === e.target.value);
+                  setLine(i, { unit: e.target.value, unitCost: pk ? String(pk.purchasePrice) : l.unitCost });
+                }}>
+                  {(() => { const p = products?.find((x) => x.id === l.productId); return p ? packsOf(p).map((pk) => (
+                    <option key={pk.unit} value={pk.unit}>{unitLabel(pk.unit, locale)}{pk.factor !== 1 ? ` (${pk.factor} ${unitLabel(p.baseUnit, locale)})` : ""}</option>
+                  )) : <option value="">—</option>; })()}
+                </select>
+              </td>
               <td className="end"><input type="number" min={0.001} step="any" required={!!l.productId} value={l.quantity} onChange={(e) => setLine(i, { quantity: e.target.value })} style={{ width: 110, textAlign: "end" }} /></td>
               <td className="end"><input type="number" min={0} step={1} required={!!l.productId} value={l.unitCost} onChange={(e) => setLine(i, { unitCost: e.target.value })} style={{ width: 130, textAlign: "end" }} /></td>
+              <td className="end num muted">{(() => {
+                const p = products?.find((x) => x.id === l.productId);
+                const pk = p && packsOf(p).find((x) => x.unit === l.unit);
+                if (!p || !pk || !l.quantity) return "—";
+                const q = Number(l.quantity) * pk.factor;
+                return `${q.toLocaleString(locale)} ${unitLabel(p.baseUnit, locale)}${l.unitCost && pk.factor !== 1 ? ` · ${money(Math.round(Number(l.unitCost) / pk.factor), locale)}/${unitLabel(p.baseUnit, locale)}` : ""}`;
+              })()}</td>
               <td className="end"><button type="button" aria-label={t("common.remove")} onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))} disabled={lines.length === 1} style={{ minHeight: 34, padding: "4px 10px" }}>×</button></td>
             </tr>
           ))}
         </tbody>
       </table>
-      <div><button type="button" onClick={() => setLines((ls) => [...ls, { productId: "", quantity: "", unitCost: "" }])}>+ {t("sale.addLine")}</button></div>
+      <div><button type="button" onClick={() => setLines((ls) => [...ls, { productId: "", unit: "", quantity: "", unitCost: "" }])}>+ {t("sale.addLine")}</button></div>
       <div className="row">
         <label>{t("pur.freight")}<input name="freightHt" type="number" min={0} step={1} /></label>
         <label>{t("pur.duties")}<input name="customsDuties" type="number" min={0} step={1} /></label>

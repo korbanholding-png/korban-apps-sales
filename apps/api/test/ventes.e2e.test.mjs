@@ -191,7 +191,8 @@ describe("Ventes, achats, charges et comptabilité", () => {
     assert.equal(c.final.quantity, lvl.reduce((s, l) => s + Number(l.quantity), 0));
     assert.equal(c.final.value, lvl.reduce((s, l) => s + Number(l.value), 0));
     assert.equal(c.final.saleValue, c.final.quantity * 500);
-    assert.equal(c.revenueHt, 4237); // ticket de 10 chips à 500 F TTC ; la facture est annulée par l'avoir
+    // Ticket de 10 chips (4 237 F HT) + ticket hors-ligne d'un chips (424 F HT) ; la facture est annulée par l'avoir.
+    assert.equal(c.revenueHt, 4661);
     assert.equal(c.initial.value + c.entries.value - c.exits.value, c.final.value);
     assert.equal(r.totals.finalValue, r.products.reduce((s, p) => s + p.final.value, 0));
     // Période qui commence demain : tout devient stock initial.

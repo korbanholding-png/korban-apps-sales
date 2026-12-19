@@ -14,6 +14,7 @@ import { AccountingService } from "../accounting/accounting.service.ts";
 import { PrismaService } from "../common/prisma.service.ts";
 import { nextNumber } from "../common/sequences.ts";
 import { assertSiteAccess, type TenantContext } from "../common/tenant.ts";
+import { resolvePack, round3 } from "../products/packaging.ts";
 import { StockService } from "../stock/stock.service.ts";
 
 type Tx = Prisma.TransactionClient;
@@ -24,7 +25,7 @@ export interface SaleRequest {
   customerId?: string;
   date?: string;
   pricesIncludeVat: boolean;
-  lines: Array<{ productId: string; quantity: number; unitPrice?: number; discount?: number; lotNumber?: string }>;
+  lines: Array<{ productId: string; quantity: number; unit?: string; unitPrice?: number; discount?: number; lotNumber?: string }>;
   payments: Array<{ treasuryAccountId: string; method: "CASH" | "MOBILE_MONEY" | "CARD" | "BANK_TRANSFER" | "CHEQUE"; amount: number; reference?: string }>;
   cashSessionId?: string;
   /** Identifiant posé par l'appareil ; une vente déjà reçue avec ce numéro est renvoyée telle quelle. */
@@ -72,6 +73,7 @@ export class SalesService {
       }
       const products = await tx.product.findMany({
         where: { companyId: t.companyId, id: { in: req.lines.map((l) => l.productId) } },
+        include: { units: true },
       });
       const byId = new Map(products.map((p) => [p.id, p]));
 
@@ -80,13 +82,15 @@ export class SalesService {
         const p = byId.get(l.productId);
         if (!p) throw new NotFoundException(`Produit ${l.productId} introuvable`);
         const vatRate = company.vatSubject ? p.vatRateBp : 0;
-        let unitPrice = l.unitPrice ?? Number(p.salePrice);
+        // Prix du conditionnement vendu (pièce, carton, kg…) ; le stock sort en unités de base.
+        const pack = resolvePack(p, l.unit);
+        let unitPrice = l.unitPrice ?? pack.salePrice;
         if (l.unitPrice === undefined && p.pricesIncludeVat !== req.pricesIncludeVat) {
           unitPrice = p.pricesIncludeVat
             ? roundXof((unitPrice * 10000) / (10000 + p.vatRateBp))
             : roundXof((unitPrice * (10000 + vatRate)) / 10000);
         }
-        return { req: l, product: p, input: { label: p.name, quantity: l.quantity, unitPrice, vatRate, discount: l.discount ?? 0 } as DocumentLineInput };
+        return { req: l, product: p, pack, baseQty: round3(l.quantity * pack.factor), input: { label: p.name, quantity: l.quantity, unitPrice, vatRate, discount: l.discount ?? 0 } as DocumentLineInput };
       });
 
       // Totaux par nature de vente (701 / 702 / 706), puis totaux du document.
@@ -142,8 +146,8 @@ export class SalesService {
       for (const d of docLines) {
         const lineAmount = roundXof(d.input.quantity * d.input.unitPrice) - (d.input.discount ?? 0);
         const allocations = d.product.trackStock && d.product.saleKind !== "SERVICES"
-          ? await this.allocate(tx, d.product.id, req.siteId, d.req.quantity, d.req.lotNumber, d.product.trackLots)
-          : [{ lotNumber: undefined as string | undefined, quantity: d.req.quantity, lotId: null as string | null }];
+          ? await this.allocate(tx, d.product.id, req.siteId, d.baseQty, d.req.lotNumber, d.product.trackLots)
+          : [{ lotNumber: undefined as string | undefined, quantity: d.baseQty, lotId: null as string | null }];
         let lineCost = 0;
         for (const a of allocations) {
           if (d.product.trackStock && d.product.saleKind !== "SERVICES") {
@@ -161,10 +165,11 @@ export class SalesService {
             productId: d.product.id,
             lotId: allocations.length === 1 ? allocations[0]!.lotId : null,
             label: allocations.length > 1
-              ? `${d.product.name} (lots ${allocations.map((a) => a.lotNumber).join(", ")})`
-              : d.product.name,
+              ? `${d.product.name}${packLabel(d.pack, d.product.baseUnit)} (lots ${allocations.map((a) => a.lotNumber).join(", ")})`
+              : `${d.product.name}${packLabel(d.pack, d.product.baseUnit)}`,
             quantity: d.req.quantity,
-            unit: d.product.baseUnit,
+            unit: d.pack.unit,
+            factor: d.pack.factor,
             unitPrice: BigInt(d.input.unitPrice),
             discount: BigInt(d.input.discount ?? 0),
             vatRateBp: d.input.vatRate,
@@ -263,7 +268,7 @@ export class SalesService {
       for (const l of sale.lines) {
         await tx.saleLine.create({
           data: {
-            saleId: credit.id, productId: l.productId, lotId: l.lotId, label: `${l.label} (avoir)`, quantity: l.quantity, unit: l.unit,
+            saleId: credit.id, productId: l.productId, lotId: l.lotId, label: `${l.label} (avoir)`, quantity: l.quantity, unit: l.unit, factor: l.factor,
             unitPrice: l.unitPrice, discount: l.discount, vatRateBp: l.vatRateBp, amount: l.amount, costAmount: l.costAmount,
           },
         });
@@ -277,7 +282,7 @@ export class SalesService {
         const q = -Number(m.quantity);
         await this.stock.apply(tx, t, {
           siteId: m.siteId, productId: m.productId, type: "CUSTOMER_RETURN", quantity: q,
-          unitCost: Number(m.unitCost), lotNumber: m.lot?.lotNumber, reason,
+          totalCost: -Number(m.totalCost), lotNumber: m.lot?.lotNumber, reason,
           sourceType: "Sale", sourceId: credit.id,
         });
       }
@@ -338,4 +343,9 @@ export class SalesService {
       take: 200,
     });
   }
+}
+
+/** « (carton de 15) » pour une ligne vendue par conditionnement. */
+function packLabel(pack: { unit: string; factor: number }, _baseUnit: string) {
+  return pack.factor === 1 ? "" : ` (${pack.unit} de ${pack.factor})`;
 }
