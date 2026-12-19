@@ -52,6 +52,7 @@ export type SaleMinAggregateOutputType = {
   totalVat: bigint | null
   totalTtc: bigint | null
   originId: string | null
+  clientRef: string | null
   fneStatus: $Enums.FneStatus | null
   fneReference: string | null
   fneQrPayload: string | null
@@ -75,6 +76,7 @@ export type SaleMaxAggregateOutputType = {
   totalVat: bigint | null
   totalTtc: bigint | null
   originId: string | null
+  clientRef: string | null
   fneStatus: $Enums.FneStatus | null
   fneReference: string | null
   fneQrPayload: string | null
@@ -98,6 +100,7 @@ export type SaleCountAggregateOutputType = {
   totalVat: number
   totalTtc: number
   originId: number
+  clientRef: number
   fneStatus: number
   fneReference: number
   fneQrPayload: number
@@ -135,6 +138,7 @@ export type SaleMinAggregateInputType = {
   totalVat?: true
   totalTtc?: true
   originId?: true
+  clientRef?: true
   fneStatus?: true
   fneReference?: true
   fneQrPayload?: true
@@ -158,6 +162,7 @@ export type SaleMaxAggregateInputType = {
   totalVat?: true
   totalTtc?: true
   originId?: true
+  clientRef?: true
   fneStatus?: true
   fneReference?: true
   fneQrPayload?: true
@@ -181,6 +186,7 @@ export type SaleCountAggregateInputType = {
   totalVat?: true
   totalTtc?: true
   originId?: true
+  clientRef?: true
   fneStatus?: true
   fneReference?: true
   fneQrPayload?: true
@@ -291,6 +297,7 @@ export type SaleGroupByOutputType = {
   totalVat: bigint
   totalTtc: bigint
   originId: string | null
+  clientRef: string | null
   fneStatus: $Enums.FneStatus
   fneReference: string | null
   fneQrPayload: string | null
@@ -337,6 +344,7 @@ export type SaleWhereInput = {
   totalVat?: Prisma.BigIntFilter<"Sale"> | bigint | number
   totalTtc?: Prisma.BigIntFilter<"Sale"> | bigint | number
   originId?: Prisma.StringNullableFilter<"Sale"> | string | null
+  clientRef?: Prisma.StringNullableFilter<"Sale"> | string | null
   fneStatus?: Prisma.EnumFneStatusFilter<"Sale"> | $Enums.FneStatus
   fneReference?: Prisma.StringNullableFilter<"Sale"> | string | null
   fneQrPayload?: Prisma.StringNullableFilter<"Sale"> | string | null
@@ -368,6 +376,7 @@ export type SaleOrderByWithRelationInput = {
   totalVat?: Prisma.SortOrder
   totalTtc?: Prisma.SortOrder
   originId?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientRef?: Prisma.SortOrderInput | Prisma.SortOrder
   fneStatus?: Prisma.SortOrder
   fneReference?: Prisma.SortOrderInput | Prisma.SortOrder
   fneQrPayload?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -388,6 +397,7 @@ export type SaleOrderByWithRelationInput = {
 export type SaleWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   companyId_docType_number?: Prisma.SaleCompanyIdDocTypeNumberCompoundUniqueInput
+  companyId_clientRef?: Prisma.SaleCompanyIdClientRefCompoundUniqueInput
   AND?: Prisma.SaleWhereInput | Prisma.SaleWhereInput[]
   OR?: Prisma.SaleWhereInput[]
   NOT?: Prisma.SaleWhereInput | Prisma.SaleWhereInput[]
@@ -403,6 +413,7 @@ export type SaleWhereUniqueInput = Prisma.AtLeast<{
   totalVat?: Prisma.BigIntFilter<"Sale"> | bigint | number
   totalTtc?: Prisma.BigIntFilter<"Sale"> | bigint | number
   originId?: Prisma.StringNullableFilter<"Sale"> | string | null
+  clientRef?: Prisma.StringNullableFilter<"Sale"> | string | null
   fneStatus?: Prisma.EnumFneStatusFilter<"Sale"> | $Enums.FneStatus
   fneReference?: Prisma.StringNullableFilter<"Sale"> | string | null
   fneQrPayload?: Prisma.StringNullableFilter<"Sale"> | string | null
@@ -418,7 +429,7 @@ export type SaleWhereUniqueInput = Prisma.AtLeast<{
   derived?: Prisma.SaleListRelationFilter
   lines?: Prisma.SaleLineListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
-}, "id" | "companyId_docType_number">
+}, "id" | "companyId_docType_number" | "companyId_clientRef">
 
 export type SaleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -434,6 +445,7 @@ export type SaleOrderByWithAggregationInput = {
   totalVat?: Prisma.SortOrder
   totalTtc?: Prisma.SortOrder
   originId?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientRef?: Prisma.SortOrderInput | Prisma.SortOrder
   fneStatus?: Prisma.SortOrder
   fneReference?: Prisma.SortOrderInput | Prisma.SortOrder
   fneQrPayload?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -465,6 +477,7 @@ export type SaleScalarWhereWithAggregatesInput = {
   totalVat?: Prisma.BigIntWithAggregatesFilter<"Sale"> | bigint | number
   totalTtc?: Prisma.BigIntWithAggregatesFilter<"Sale"> | bigint | number
   originId?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
+  clientRef?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
   fneStatus?: Prisma.EnumFneStatusWithAggregatesFilter<"Sale"> | $Enums.FneStatus
   fneReference?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
   fneQrPayload?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
@@ -483,6 +496,7 @@ export type SaleCreateInput = {
   totalHt?: bigint | number
   totalVat?: bigint | number
   totalTtc?: bigint | number
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -514,6 +528,7 @@ export type SaleUncheckedCreateInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -535,6 +550,7 @@ export type SaleUpdateInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -566,6 +582,7 @@ export type SaleUncheckedUpdateInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -592,6 +609,7 @@ export type SaleCreateManyInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -610,6 +628,7 @@ export type SaleUpdateManyMutationInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -633,6 +652,7 @@ export type SaleUncheckedUpdateManyInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -663,6 +683,11 @@ export type SaleCompanyIdDocTypeNumberCompoundUniqueInput = {
   number: string
 }
 
+export type SaleCompanyIdClientRefCompoundUniqueInput = {
+  companyId: string
+  clientRef: string
+}
+
 export type SaleCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
@@ -677,6 +702,7 @@ export type SaleCountOrderByAggregateInput = {
   totalVat?: Prisma.SortOrder
   totalTtc?: Prisma.SortOrder
   originId?: Prisma.SortOrder
+  clientRef?: Prisma.SortOrder
   fneStatus?: Prisma.SortOrder
   fneReference?: Prisma.SortOrder
   fneQrPayload?: Prisma.SortOrder
@@ -706,6 +732,7 @@ export type SaleMaxOrderByAggregateInput = {
   totalVat?: Prisma.SortOrder
   totalTtc?: Prisma.SortOrder
   originId?: Prisma.SortOrder
+  clientRef?: Prisma.SortOrder
   fneStatus?: Prisma.SortOrder
   fneReference?: Prisma.SortOrder
   fneQrPayload?: Prisma.SortOrder
@@ -729,6 +756,7 @@ export type SaleMinOrderByAggregateInput = {
   totalVat?: Prisma.SortOrder
   totalTtc?: Prisma.SortOrder
   originId?: Prisma.SortOrder
+  clientRef?: Prisma.SortOrder
   fneStatus?: Prisma.SortOrder
   fneReference?: Prisma.SortOrder
   fneQrPayload?: Prisma.SortOrder
@@ -1024,6 +1052,7 @@ export type SaleCreateWithoutCompanyInput = {
   totalHt?: bigint | number
   totalVat?: bigint | number
   totalTtc?: bigint | number
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1053,6 +1082,7 @@ export type SaleUncheckedCreateWithoutCompanyInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1108,6 +1138,7 @@ export type SaleScalarWhereInput = {
   totalVat?: Prisma.BigIntFilter<"Sale"> | bigint | number
   totalTtc?: Prisma.BigIntFilter<"Sale"> | bigint | number
   originId?: Prisma.StringNullableFilter<"Sale"> | string | null
+  clientRef?: Prisma.StringNullableFilter<"Sale"> | string | null
   fneStatus?: Prisma.EnumFneStatusFilter<"Sale"> | $Enums.FneStatus
   fneReference?: Prisma.StringNullableFilter<"Sale"> | string | null
   fneQrPayload?: Prisma.StringNullableFilter<"Sale"> | string | null
@@ -1126,6 +1157,7 @@ export type SaleCreateWithoutSiteInput = {
   totalHt?: bigint | number
   totalVat?: bigint | number
   totalTtc?: bigint | number
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1155,6 +1187,7 @@ export type SaleUncheckedCreateWithoutSiteInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1202,6 +1235,7 @@ export type SaleCreateWithoutCustomerInput = {
   totalHt?: bigint | number
   totalVat?: bigint | number
   totalTtc?: bigint | number
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1231,6 +1265,7 @@ export type SaleUncheckedCreateWithoutCustomerInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1278,6 +1313,7 @@ export type SaleCreateWithoutCashSessionInput = {
   totalHt?: bigint | number
   totalVat?: bigint | number
   totalTtc?: bigint | number
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1307,6 +1343,7 @@ export type SaleUncheckedCreateWithoutCashSessionInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1354,6 +1391,7 @@ export type SaleCreateWithoutDerivedInput = {
   totalHt?: bigint | number
   totalVat?: bigint | number
   totalTtc?: bigint | number
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1384,6 +1422,7 @@ export type SaleUncheckedCreateWithoutDerivedInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1409,6 +1448,7 @@ export type SaleCreateWithoutOriginInput = {
   totalHt?: bigint | number
   totalVat?: bigint | number
   totalTtc?: bigint | number
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1438,6 +1478,7 @@ export type SaleUncheckedCreateWithoutOriginInput = {
   totalHt?: bigint | number
   totalVat?: bigint | number
   totalTtc?: bigint | number
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1480,6 +1521,7 @@ export type SaleUpdateWithoutDerivedInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1510,6 +1552,7 @@ export type SaleUncheckedUpdateWithoutDerivedInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1546,6 +1589,7 @@ export type SaleCreateWithoutLinesInput = {
   totalHt?: bigint | number
   totalVat?: bigint | number
   totalTtc?: bigint | number
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1576,6 +1620,7 @@ export type SaleUncheckedCreateWithoutLinesInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1612,6 +1657,7 @@ export type SaleUpdateWithoutLinesInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1642,6 +1688,7 @@ export type SaleUncheckedUpdateWithoutLinesInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1662,6 +1709,7 @@ export type SaleCreateWithoutPaymentsInput = {
   totalHt?: bigint | number
   totalVat?: bigint | number
   totalTtc?: bigint | number
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1692,6 +1740,7 @@ export type SaleUncheckedCreateWithoutPaymentsInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1728,6 +1777,7 @@ export type SaleUpdateWithoutPaymentsInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1758,6 +1808,7 @@ export type SaleUncheckedUpdateWithoutPaymentsInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1782,6 +1833,7 @@ export type SaleCreateManyCompanyInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1800,6 +1852,7 @@ export type SaleUpdateWithoutCompanyInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1829,6 +1882,7 @@ export type SaleUncheckedUpdateWithoutCompanyInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1854,6 +1908,7 @@ export type SaleUncheckedUpdateManyWithoutCompanyInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1876,6 +1931,7 @@ export type SaleCreateManySiteInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1894,6 +1950,7 @@ export type SaleUpdateWithoutSiteInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1923,6 +1980,7 @@ export type SaleUncheckedUpdateWithoutSiteInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1948,6 +2006,7 @@ export type SaleUncheckedUpdateManyWithoutSiteInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1970,6 +2029,7 @@ export type SaleCreateManyCustomerInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -1988,6 +2048,7 @@ export type SaleUpdateWithoutCustomerInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2017,6 +2078,7 @@ export type SaleUncheckedUpdateWithoutCustomerInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2042,6 +2104,7 @@ export type SaleUncheckedUpdateManyWithoutCustomerInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2064,6 +2127,7 @@ export type SaleCreateManyCashSessionInput = {
   totalVat?: bigint | number
   totalTtc?: bigint | number
   originId?: string | null
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -2082,6 +2146,7 @@ export type SaleUpdateWithoutCashSessionInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2111,6 +2176,7 @@ export type SaleUncheckedUpdateWithoutCashSessionInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2136,6 +2202,7 @@ export type SaleUncheckedUpdateManyWithoutCashSessionInput = {
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   originId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2158,6 +2225,7 @@ export type SaleCreateManyOriginInput = {
   totalHt?: bigint | number
   totalVat?: bigint | number
   totalTtc?: bigint | number
+  clientRef?: string | null
   fneStatus?: $Enums.FneStatus
   fneReference?: string | null
   fneQrPayload?: string | null
@@ -2176,6 +2244,7 @@ export type SaleUpdateWithoutOriginInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2205,6 +2274,7 @@ export type SaleUncheckedUpdateWithoutOriginInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2230,6 +2300,7 @@ export type SaleUncheckedUpdateManyWithoutOriginInput = {
   totalHt?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalVat?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   totalTtc?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  clientRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneStatus?: Prisma.EnumFneStatusFieldUpdateOperationsInput | $Enums.FneStatus
   fneReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fneQrPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2302,6 +2373,7 @@ export type SaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   totalVat?: boolean
   totalTtc?: boolean
   originId?: boolean
+  clientRef?: boolean
   fneStatus?: boolean
   fneReference?: boolean
   fneQrPayload?: boolean
@@ -2334,6 +2406,7 @@ export type SaleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   totalVat?: boolean
   totalTtc?: boolean
   originId?: boolean
+  clientRef?: boolean
   fneStatus?: boolean
   fneReference?: boolean
   fneQrPayload?: boolean
@@ -2362,6 +2435,7 @@ export type SaleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   totalVat?: boolean
   totalTtc?: boolean
   originId?: boolean
+  clientRef?: boolean
   fneStatus?: boolean
   fneReference?: boolean
   fneQrPayload?: boolean
@@ -2390,6 +2464,7 @@ export type SaleSelectScalar = {
   totalVat?: boolean
   totalTtc?: boolean
   originId?: boolean
+  clientRef?: boolean
   fneStatus?: boolean
   fneReference?: boolean
   fneQrPayload?: boolean
@@ -2399,7 +2474,7 @@ export type SaleSelectScalar = {
   createdAt?: boolean
 }
 
-export type SaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "siteId" | "cashSessionId" | "customerId" | "docType" | "number" | "status" | "pricesIncludeVat" | "totalHt" | "totalVat" | "totalTtc" | "originId" | "fneStatus" | "fneReference" | "fneQrPayload" | "locale" | "issuedAt" | "createdById" | "createdAt", ExtArgs["result"]["sale"]>
+export type SaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "siteId" | "cashSessionId" | "customerId" | "docType" | "number" | "status" | "pricesIncludeVat" | "totalHt" | "totalVat" | "totalTtc" | "originId" | "clientRef" | "fneStatus" | "fneReference" | "fneQrPayload" | "locale" | "issuedAt" | "createdById" | "createdAt", ExtArgs["result"]["sale"]>
 export type SaleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   site?: boolean | Prisma.SiteDefaultArgs<ExtArgs>
@@ -2458,6 +2533,10 @@ export type $SalePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
      * Pour un avoir, la vente d'origine ; pour une facture issue d'un ticket, le ticket.
      */
     originId: string | null
+    /**
+     * Identifiant choisi par l'appareil (caisse hors-ligne) : un renvoi ne crée pas de doublon.
+     */
+    clientRef: string | null
     fneStatus: $Enums.FneStatus
     fneReference: string | null
     fneQrPayload: string | null
@@ -2909,6 +2988,7 @@ export interface SaleFieldRefs {
   readonly totalVat: Prisma.FieldRef<"Sale", 'BigInt'>
   readonly totalTtc: Prisma.FieldRef<"Sale", 'BigInt'>
   readonly originId: Prisma.FieldRef<"Sale", 'String'>
+  readonly clientRef: Prisma.FieldRef<"Sale", 'String'>
   readonly fneStatus: Prisma.FieldRef<"Sale", 'FneStatus'>
   readonly fneReference: Prisma.FieldRef<"Sale", 'String'>
   readonly fneQrPayload: Prisma.FieldRef<"Sale", 'String'>

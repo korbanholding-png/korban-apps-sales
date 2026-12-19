@@ -11,6 +11,7 @@ const SaleSchema = z.object({
   date: z.iso.date().optional(),
   pricesIncludeVat: z.boolean().default(true),
   cashSessionId: z.uuid().optional(),
+  clientRef: z.string().min(8).max(64).optional(),
   lines: z.array(z.object({
     productId: z.uuid(),
     quantity: z.number().positive(),

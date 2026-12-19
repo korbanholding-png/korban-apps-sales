@@ -6,3 +6,7 @@ coverage
 .next
 src/generated
 *.tsbuildinfo
+.expo
+apps/mobile/dist
+apps/mobile/ios
+apps/mobile/android

@@ -27,6 +27,8 @@ export interface SaleRequest {
   lines: Array<{ productId: string; quantity: number; unitPrice?: number; discount?: number; lotNumber?: string }>;
   payments: Array<{ treasuryAccountId: string; method: "CASH" | "MOBILE_MONEY" | "CARD" | "BANK_TRANSFER" | "CHEQUE"; amount: number; reference?: string }>;
   cashSessionId?: string;
+  /** Identifiant posé par l'appareil ; une vente déjà reçue avec ce numéro est renvoyée telle quelle. */
+  clientRef?: string;
 }
 
 const KIND: Record<SaleKind, DomainSaleKind> = {
@@ -55,6 +57,15 @@ export class SalesService {
     const date = req.date ?? today();
 
     return this.prisma.$transaction(async (tx) => {
+      if (req.clientRef) {
+        // Caisse hors-ligne : un renvoi après coupure réseau ne doit pas enregistrer la vente deux fois.
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`${t.companyId}:${req.clientRef}`}))`;
+        const existing = await tx.sale.findFirst({
+          where: { companyId: t.companyId, clientRef: req.clientRef },
+          include: { lines: true, payments: true },
+        });
+        if (existing) return existing;
+      }
       const company = await tx.company.findUniqueOrThrow({ where: { id: t.companyId } });
       if (req.customerId && !(await tx.customer.findFirst({ where: { id: req.customerId, companyId: t.companyId } }))) {
         throw new NotFoundException("Client introuvable");
@@ -112,6 +123,7 @@ export class SalesService {
           cashSessionId: req.cashSessionId ?? null,
           customerId: req.customerId ?? null,
           docType: req.docType,
+          clientRef: req.clientRef ?? null,
           number,
           status: "VALIDATED",
           pricesIncludeVat: req.pricesIncludeVat,

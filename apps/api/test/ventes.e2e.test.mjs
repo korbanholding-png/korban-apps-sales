@@ -110,6 +110,18 @@ describe("Ventes, achats, charges et comptabilité", () => {
     assert.ok(paraLine.lotId);
   });
 
+  it("n'enregistre qu'une fois une vente renvoyée par une caisse hors-ligne", async () => {
+    const body = {
+      siteId: site, docType: "TICKET", clientRef: `caisse1-${suffix}`, date: today,
+      lines: [{ productId: chips, quantity: 1 }],
+      payments: [{ treasuryAccountId: caisse.id, method: "CASH", amount: 500 }],
+    };
+    const [a, b] = await Promise.all([call("POST", "/sales", body, owner), call("POST", "/sales", body, owner)]);
+    assert.equal(a.body.id, b.body.id, JSON.stringify([a.body, b.body]));
+    const again = ok(await call("POST", "/sales", body, owner));
+    assert.equal(again.id, a.body.id);
+  });
+
   it("refuse un ticket sans client qui n'est pas entièrement payé", async () => {
     const r = await call("POST", "/sales", { siteId: site, docType: "TICKET", lines: [{ productId: chips, quantity: 1 }] }, owner);
     assert.equal(r.status, 400);
@@ -157,7 +169,7 @@ describe("Ventes, achats, charges et comptabilité", () => {
     assert.equal(tb.totals.movements.debit, tb.totals.movements.credit);
     assert.equal(tb.totals.closing.debit, tb.totals.closing.credit);
     const acc = (code) => tb.accounts.find((a) => a.code === code);
-    assert.equal(acc("5711").closing.debit, 5000); // la caisse ne passe jamais au crédit
+    assert.equal(acc("5711").closing.debit, 5500); // la caisse ne passe jamais au crédit
     assert.equal(acc("551").closing.credit, 1400); // 3 000 encaissés − 4 400 réglés au fournisseur
     assert.equal(acc("622").closing.debit, 100000);
     assert.equal(acc("4454").closing.debit, 3600);
@@ -170,7 +182,7 @@ describe("Ventes, achats, charges et comptabilité", () => {
 
   it("calcule le bénéfice net du tableau de bord", async () => {
     const s = ok(await call("GET", `/reports/summary?from=${today}&to=${today}`, null, owner), 200);
-    assert.equal(s.revenueHt, 4237 + 3000); // ticket seul, la facture est annulée par l'avoir
+    assert.equal(s.revenueHt, 4237 + 3000 + 424); // + le ticket hors-ligne de 500 F TTC // ticket seul, la facture est annulée par l'avoir
     assert.equal(s.charges, 120000);
     assert.equal(s.netProfit, s.revenueHt - s.costOfSales - s.charges);
     assert.ok(s.costOfSales > 3000 + 1800);
