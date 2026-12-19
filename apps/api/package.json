@@ -1,0 +1,19 @@
+{
+  "name": "@korban/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:validate": "prisma validate",
+    "db:migrate": "prisma migrate dev",
+    "db:generate": "prisma generate"
+  },
+  "dependencies": {
+    "@korban/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "typescript": "^5.9.0"
+  }
+}

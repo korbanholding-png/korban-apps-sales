@@ -1,0 +1,699 @@
+// Schéma de données de Korban Apps Sales.
+// Règles : montants en francs CFA entiers (BigInt), quantités en décimal (kg, litres),
+// chaque ligne métier porte companyId (isolation multi-entreprises),
+// mouvements de stock et écritures comptables jamais modifiés ni supprimés.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Entreprises, utilisateurs, sites ----------
+
+enum Sector {
+  FOOD_RETAIL
+  GENERAL_RETAIL
+  WAREHOUSE
+  RESTAURANT
+  PHARMACY
+  CLINIC
+}
+
+enum FiscalRegime {
+  ENTREPRENANT
+  MICRO // RME
+  SIMPLIFIED // RSI
+  NORMAL // RNI
+}
+
+enum AccountingSystem {
+  NORMAL
+  SMT
+}
+
+enum InventoryMethod {
+  INTERMITTENT
+  PERMANENT
+}
+
+enum ValuationMethod {
+  CMUP
+  FIFO
+}
+
+enum Locale {
+  fr
+  en
+  ar
+}
+
+model Company {
+  id               String           @id @default(uuid())
+  name             String
+  legalName        String?
+  taxId            String? // numéro de compte contribuable (NCC)
+  tradeRegister    String? // RCCM
+  address          String?
+  phone            String?
+  country          String           @default("CI")
+  currency         String           @default("XOF")
+  sector           Sector
+  fiscalRegime     FiscalRegime
+  accountingSystem AccountingSystem @default(NORMAL)
+  vatSubject       Boolean          @default(true)
+  inventoryMethod  InventoryMethod  @default(INTERMITTENT)
+  valuationMethod  ValuationMethod  @default(CMUP)
+  defaultLocale    Locale           @default(fr)
+  createdAt        DateTime         @default(now())
+
+  memberships      Membership[]
+  sites            Site[]
+  categories       Category[]
+  products         Product[]
+  customers        Customer[]
+  suppliers        Supplier[]
+  treasuryAccounts TreasuryAccount[]
+  stockMovements   StockMovement[]
+  sales            Sale[]
+  purchases        Purchase[]
+  expenseCategories ExpenseCategory[]
+  expenses         Expense[]
+  ledgerAccounts   LedgerAccount[]
+  fiscalYears      FiscalYear[]
+  journalEntries   JournalEntry[]
+  sequences        DocumentSequence[]
+  translations     TranslationOverride[]
+  auditLogs        AuditLog[]
+}
+
+enum Role {
+  OWNER
+  SITE_MANAGER
+  STOREKEEPER
+  CASHIER
+  ACCOUNTANT
+}
+
+model User {
+  id           String       @id @default(uuid())
+  email        String       @unique
+  phone        String?      @unique
+  passwordHash String
+  fullName     String
+  locale       Locale?
+  createdAt    DateTime     @default(now())
+  memberships  Membership[]
+}
+
+model Membership {
+  id        String           @id @default(uuid())
+  companyId String
+  userId    String
+  role      Role
+  /// Sites accessibles ; vide = tous les sites (propriétaire, comptable).
+  sites     MembershipSite[]
+  company   Company          @relation(fields: [companyId], references: [id])
+  user      User             @relation(fields: [userId], references: [id])
+
+  @@unique([companyId, userId])
+}
+
+model MembershipSite {
+  membershipId String
+  siteId       String
+  membership   Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  site         Site       @relation(fields: [siteId], references: [id])
+
+  @@id([membershipId, siteId])
+}
+
+enum SiteType {
+  STORE
+  WAREHOUSE
+  PHARMACY
+  KITCHEN
+  OTHER
+}
+
+model Site {
+  id          String           @id @default(uuid())
+  companyId   String
+  name        String
+  type        SiteType         @default(STORE)
+  address     String?
+  active      Boolean          @default(true)
+  company     Company          @relation(fields: [companyId], references: [id])
+  memberships MembershipSite[]
+  stockLevels StockLevel[]
+  movements   StockMovement[]
+  sales       Sale[]
+  cashSessions CashSession[]
+  treasury    TreasuryAccount[]
+  expenses    Expense[]
+  purchases   Purchase[]
+
+  @@unique([companyId, name])
+}
+
+// ---------- Catalogue et stock ----------
+
+enum SaleKind {
+  GOODS // 701 ventes de marchandises
+  FINISHED_GOODS // 702 produits finis (plats d'un restaurant)
+  SERVICES // 706 services vendus
+}
+
+model Category {
+  id        String     @id @default(uuid())
+  companyId String
+  name      String
+  parentId  String?
+  parent    Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children  Category[] @relation("CategoryTree")
+  company   Company    @relation(fields: [companyId], references: [id])
+  products  Product[]
+
+  @@unique([companyId, name, parentId])
+}
+
+model Product {
+  id               String           @id @default(uuid())
+  companyId        String
+  categoryId       String?
+  /// Produit parent pour les déclinaisons (couleur, taille).
+  parentId         String?
+  sku              String
+  barcode          String?
+  name             String
+  variantLabel     String? // ex. « Rouge / M »
+  baseUnit         String           @default("pièce")
+  saleKind         SaleKind         @default(GOODS)
+  purchasePrice    BigInt           @default(0)
+  salePrice        BigInt           @default(0)
+  pricesIncludeVat Boolean          @default(true)
+  vatRateBp        Int              @default(1800)
+  trackLots        Boolean          @default(false)
+  trackStock       Boolean          @default(true)
+  reorderThreshold Decimal          @default(0) @db.Decimal(18, 3)
+  photoUrl         String?
+  active           Boolean          @default(true)
+  createdAt        DateTime         @default(now())
+
+  company          Company          @relation(fields: [companyId], references: [id])
+  category         Category?        @relation(fields: [categoryId], references: [id])
+  parent           Product?         @relation("Variants", fields: [parentId], references: [id])
+  variants         Product[]        @relation("Variants")
+  units            UnitConversion[]
+  lots             Lot[]
+  stockLevels      StockLevel[]
+  movements        StockMovement[]
+  saleLines        SaleLine[]
+  purchaseLines    PurchaseLine[]
+
+  @@unique([companyId, sku])
+  @@unique([companyId, barcode])
+  @@index([companyId, name])
+}
+
+model UnitConversion {
+  id        String  @id @default(uuid())
+  productId String
+  unit      String // ex. « carton »
+  factor    Decimal @db.Decimal(18, 3) // nombre d'unités de base
+  barcode   String?
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, unit])
+}
+
+model Lot {
+  id          String          @id @default(uuid())
+  productId   String
+  lotNumber   String
+  expiryDate  DateTime?       @db.Date
+  product     Product         @relation(fields: [productId], references: [id])
+  stockLevels StockLevel[]
+  movements   StockMovement[]
+  saleLines   SaleLine[]
+  purchaseLines PurchaseLine[]
+
+  @@unique([productId, lotNumber])
+  @@index([expiryDate])
+}
+
+/// Position de stock courante par produit, site et lot (projection des mouvements).
+model StockLevel {
+  id        String  @id @default(uuid())
+  productId String
+  siteId    String
+  /// Chaîne vide quand le produit n'est pas suivi par lot (clé unique fiable).
+  lotKey    String  @default("")
+  lotId     String?
+  quantity  Decimal @default(0) @db.Decimal(18, 3)
+  value     BigInt  @default(0)
+  product   Product @relation(fields: [productId], references: [id])
+  site      Site    @relation(fields: [siteId], references: [id])
+  lot       Lot?    @relation(fields: [lotId], references: [id])
+
+  @@unique([productId, siteId, lotKey])
+}
+
+enum MovementType {
+  RECEIPT // réception fournisseur
+  SALE
+  CUSTOMER_RETURN
+  SUPPLIER_RETURN
+  LOSS // perte, casse, périmé
+  INTERNAL_USE // sortie interne (clinique, cuisine)
+  TRANSFER_OUT
+  TRANSFER_IN
+  ADJUSTMENT // écart d'inventaire
+  OPENING // stock initial
+}
+
+/// Journal immuable des mouvements : quantité signée (+ entrée, - sortie).
+model StockMovement {
+  id           String       @id @default(uuid())
+  companyId    String
+  siteId       String
+  productId    String
+  lotId        String?
+  type         MovementType
+  quantity     Decimal      @db.Decimal(18, 3)
+  unitCost     BigInt
+  totalCost    BigInt
+  reason       String?
+  /// Pièce d'origine (vente, achat, transfert, inventaire).
+  sourceType   String?
+  sourceId     String?
+  /// Lien entre les deux moitiés d'un transfert.
+  transferId   String?
+  userId       String
+  occurredAt   DateTime     @default(now())
+  company      Company      @relation(fields: [companyId], references: [id])
+  site         Site         @relation(fields: [siteId], references: [id])
+  product      Product      @relation(fields: [productId], references: [id])
+  lot          Lot?         @relation(fields: [lotId], references: [id])
+
+  @@index([companyId, occurredAt])
+  @@index([productId, siteId, occurredAt])
+  @@index([sourceType, sourceId])
+}
+
+// ---------- Tiers ----------
+
+model Customer {
+  id        String   @id @default(uuid())
+  companyId String
+  name      String
+  phone     String?
+  email     String?
+  address   String?
+  taxId     String?
+  /// Sous-compte du 411 (ex. 411CLI0001).
+  accountCode String?
+  company   Company  @relation(fields: [companyId], references: [id])
+  sales     Sale[]
+
+  @@index([companyId, name])
+}
+
+model Supplier {
+  id        String     @id @default(uuid())
+  companyId String
+  name      String
+  phone     String?
+  email     String?
+  address   String?
+  taxId     String?
+  accountCode String?
+  company   Company    @relation(fields: [companyId], references: [id])
+  purchases Purchase[]
+  expenses  Expense[]
+
+  @@index([companyId, name])
+}
+
+// ---------- Trésorerie ----------
+
+enum TreasuryKind {
+  CASH // 57x
+  BANK // 52x
+  MOBILE_MONEY // 55x
+}
+
+model TreasuryAccount {
+  id          String       @id @default(uuid())
+  companyId   String
+  siteId      String?
+  kind        TreasuryKind
+  name        String // ex. « Caisse Cocody », « Orange Money »
+  operator    String? // ORANGE, MTN, WAVE, MOOV
+  accountCode String // ex. 5711, 551
+  active      Boolean      @default(true)
+  company     Company      @relation(fields: [companyId], references: [id])
+  site        Site?        @relation(fields: [siteId], references: [id])
+  payments    Payment[]
+  expenses    Expense[]
+
+  @@unique([companyId, accountCode])
+}
+
+model CashSession {
+  id             String    @id @default(uuid())
+  siteId         String
+  openedById     String
+  openedAt       DateTime  @default(now())
+  openingFloat   BigInt    @default(0)
+  closedById     String?
+  closedAt       DateTime?
+  expectedAmount BigInt?
+  countedAmount  BigInt?
+  site           Site      @relation(fields: [siteId], references: [id])
+  sales          Sale[]
+}
+
+// ---------- Ventes, factures, paiements ----------
+
+enum SaleDocType {
+  TICKET
+  INVOICE
+  CREDIT_NOTE
+}
+
+enum DocStatus {
+  DRAFT
+  VALIDATED
+  CANCELLED
+}
+
+enum FneStatus {
+  NOT_REQUIRED
+  PENDING
+  CERTIFIED
+  FAILED
+}
+
+model Sale {
+  id               String      @id @default(uuid())
+  companyId        String
+  siteId           String
+  cashSessionId    String?
+  customerId       String?
+  docType          SaleDocType
+  /// Numéro continu par type et par exercice, attribué à la validation.
+  number           String?
+  status           DocStatus   @default(DRAFT)
+  pricesIncludeVat Boolean     @default(true)
+  totalHt          BigInt      @default(0)
+  totalVat         BigInt      @default(0)
+  totalTtc         BigInt      @default(0)
+  /// Pour un avoir, la vente d'origine ; pour une facture issue d'un ticket, le ticket.
+  originId         String?
+  fneStatus        FneStatus   @default(NOT_REQUIRED)
+  fneReference     String?
+  fneQrPayload     String?
+  locale           Locale      @default(fr)
+  issuedAt         DateTime?
+  createdById      String
+  createdAt        DateTime    @default(now())
+  company          Company     @relation(fields: [companyId], references: [id])
+  site             Site        @relation(fields: [siteId], references: [id])
+  cashSession      CashSession? @relation(fields: [cashSessionId], references: [id])
+  customer         Customer?   @relation(fields: [customerId], references: [id])
+  origin           Sale?       @relation("SaleOrigin", fields: [originId], references: [id])
+  derived          Sale[]      @relation("SaleOrigin")
+  lines            SaleLine[]
+  payments         Payment[]
+
+  @@unique([companyId, docType, number])
+  @@index([companyId, issuedAt])
+}
+
+model SaleLine {
+  id        String  @id @default(uuid())
+  saleId    String
+  productId String?
+  lotId     String?
+  label     String
+  quantity  Decimal @db.Decimal(18, 3)
+  unit      String  @default("pièce")
+  unitPrice BigInt
+  discount  BigInt  @default(0)
+  vatRateBp Int
+  amount    BigInt
+  /// Coût de revient au CMUP au moment de la vente (marge).
+  costAmount BigInt @default(0)
+  sale      Sale    @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  product   Product? @relation(fields: [productId], references: [id])
+  lot       Lot?    @relation(fields: [lotId], references: [id])
+}
+
+enum PaymentMethod {
+  CASH
+  MOBILE_MONEY
+  CARD
+  BANK_TRANSFER
+  CHEQUE
+}
+
+model Payment {
+  id                String          @id @default(uuid())
+  saleId            String
+  treasuryAccountId String
+  method            PaymentMethod
+  amount            BigInt
+  /// Référence de transaction de l'opérateur Mobile Money ou de la banque.
+  reference         String?
+  paidAt            DateTime        @default(now())
+  sale              Sale            @relation(fields: [saleId], references: [id])
+  treasuryAccount   TreasuryAccount @relation(fields: [treasuryAccountId], references: [id])
+}
+
+// ---------- Achats ----------
+
+model Purchase {
+  id          String         @id @default(uuid())
+  companyId   String
+  siteId      String
+  supplierId  String?
+  /// Bon de commande puis réception : le statut porte l'étape.
+  status      PurchaseStatus @default(ORDERED)
+  number      String?
+  supplierRef String? // numéro de facture fournisseur
+  freightHt   BigInt         @default(0)
+  customsDuties BigInt       @default(0)
+  totalHt     BigInt         @default(0)
+  totalVat    BigInt         @default(0)
+  totalTtc    BigInt         @default(0)
+  orderedAt   DateTime       @default(now())
+  receivedAt  DateTime?
+  createdById String
+  company     Company        @relation(fields: [companyId], references: [id])
+  site        Site           @relation(fields: [siteId], references: [id])
+  supplier    Supplier?      @relation(fields: [supplierId], references: [id])
+  lines       PurchaseLine[]
+
+  @@unique([companyId, number])
+}
+
+enum PurchaseStatus {
+  DRAFT
+  ORDERED
+  PARTIALLY_RECEIVED
+  RECEIVED
+  CANCELLED
+}
+
+model PurchaseLine {
+  id               String   @id @default(uuid())
+  purchaseId       String
+  productId        String
+  lotId            String?
+  quantityOrdered  Decimal  @db.Decimal(18, 3)
+  quantityReceived Decimal  @default(0) @db.Decimal(18, 3)
+  unitCost         BigInt
+  vatRateBp        Int
+  purchase         Purchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  product          Product  @relation(fields: [productId], references: [id])
+  lot              Lot?     @relation(fields: [lotId], references: [id])
+}
+
+// ---------- Charges et dépenses ----------
+
+model ExpenseCategory {
+  id          String    @id @default(uuid())
+  companyId   String
+  name        String // ex. Loyer, Électricité, Salaires
+  accountCode String // compte de classe 6, ex. 622
+  vatRateBp   Int       @default(0)
+  company     Company   @relation(fields: [companyId], references: [id])
+  expenses    Expense[]
+  recurring   RecurringExpense[]
+
+  @@unique([companyId, name])
+}
+
+model Expense {
+  id                String           @id @default(uuid())
+  companyId         String
+  siteId            String?
+  categoryId        String
+  supplierId        String?
+  treasuryAccountId String? // vide = à payer (401)
+  label             String
+  amountHt          BigInt
+  vat               BigInt           @default(0)
+  spentOn           DateTime         @db.Date
+  receiptUrl        String?
+  recurringId       String?
+  createdById       String
+  createdAt         DateTime         @default(now())
+  company           Company          @relation(fields: [companyId], references: [id])
+  site              Site?            @relation(fields: [siteId], references: [id])
+  category          ExpenseCategory  @relation(fields: [categoryId], references: [id])
+  supplier          Supplier?        @relation(fields: [supplierId], references: [id])
+  treasuryAccount   TreasuryAccount? @relation(fields: [treasuryAccountId], references: [id])
+  recurring         RecurringExpense? @relation(fields: [recurringId], references: [id])
+
+  @@index([companyId, spentOn])
+}
+
+model RecurringExpense {
+  id          String          @id @default(uuid())
+  categoryId  String
+  label       String
+  amountHt    BigInt
+  vat         BigInt          @default(0)
+  dayOfMonth  Int
+  active      Boolean         @default(true)
+  category    ExpenseCategory @relation(fields: [categoryId], references: [id])
+  expenses    Expense[]
+}
+
+// ---------- Comptabilité SYSCOHADA ----------
+
+model LedgerAccount {
+  id        String  @id @default(uuid())
+  companyId String
+  code      String // ex. 4431, 5711
+  label     String
+  /// Classe 1 à 9 du plan SYSCOHADA.
+  class     Int
+  isSystem  Boolean @default(false)
+  active    Boolean @default(true)
+  company   Company @relation(fields: [companyId], references: [id])
+
+  @@unique([companyId, code])
+}
+
+enum PeriodStatus {
+  OPEN
+  LOCKED
+}
+
+model FiscalYear {
+  id        String          @id @default(uuid())
+  companyId String
+  startsOn  DateTime        @db.Date
+  endsOn    DateTime        @db.Date
+  status    PeriodStatus    @default(OPEN)
+  /// Mois verrouillés après clôture mensuelle, format AAAA-MM.
+  lockedMonths String[]
+  company   Company         @relation(fields: [companyId], references: [id])
+  entries   JournalEntry[]
+
+  @@unique([companyId, startsOn])
+}
+
+enum Journal {
+  VT
+  AC
+  TR
+  OD
+  AN
+}
+
+/// Écriture validée : jamais modifiée ni supprimée ; une correction passe par une contrepassation.
+model JournalEntry {
+  id           String        @id @default(uuid())
+  companyId    String
+  fiscalYearId String
+  journal      Journal
+  /// Numéro continu sans trou par journal et par exercice.
+  number       Int
+  entryDate    DateTime      @db.Date
+  pieceRef     String
+  label        String
+  sourceType   String?
+  sourceId     String?
+  reversalOfId String?       @unique
+  createdById  String
+  createdAt    DateTime      @default(now())
+  company      Company       @relation(fields: [companyId], references: [id])
+  fiscalYear   FiscalYear    @relation(fields: [fiscalYearId], references: [id])
+  reversalOf   JournalEntry? @relation("Reversal", fields: [reversalOfId], references: [id])
+  reversedBy   JournalEntry? @relation("Reversal")
+  lines        JournalLine[]
+
+  @@unique([fiscalYearId, journal, number])
+  @@index([companyId, entryDate])
+  @@index([sourceType, sourceId])
+}
+
+model JournalLine {
+  id            String       @id @default(uuid())
+  entryId       String
+  accountCode   String
+  thirdPartyType String? // CUSTOMER, SUPPLIER
+  thirdPartyId  String?
+  label         String
+  debit         BigInt       @default(0)
+  credit        BigInt       @default(0)
+  letteringCode String?
+  entry         JournalEntry @relation(fields: [entryId], references: [id])
+
+  @@index([accountCode])
+  @@index([thirdPartyType, thirdPartyId])
+}
+
+// ---------- Divers ----------
+
+/// Compteurs de numérotation sans trou (factures, tickets, écritures).
+model DocumentSequence {
+  companyId String
+  key       String // ex. INVOICE-2026, JE-<exercice>-VT
+  next      Int     @default(1)
+  company   Company @relation(fields: [companyId], references: [id])
+
+  @@id([companyId, key])
+}
+
+/// Libellés traduits corrigés par le propriétaire du compte.
+model TranslationOverride {
+  companyId String
+  locale    Locale
+  key       String
+  value     String
+  company   Company @relation(fields: [companyId], references: [id])
+
+  @@id([companyId, locale, key])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  companyId String
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  details   Json?
+  at        DateTime @default(now())
+  company   Company  @relation(fields: [companyId], references: [id])
+
+  @@index([companyId, at])
+}
