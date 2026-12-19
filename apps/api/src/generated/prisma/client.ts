@@ -47,6 +47,11 @@ export { Prisma }
  */
 export type Company = Prisma.CompanyModel
 /**
+ * Model SubscriptionPayment
+ * Paiement d'abonnement enregistré par l'éditeur (Mobile Money, virement…).
+ */
+export type SubscriptionPayment = Prisma.SubscriptionPaymentModel
+/**
  * Model User
  * 
  */

@@ -7,6 +7,8 @@ import { Frieze } from "@/components/Frieze";
 import { LocaleSelect } from "@/components/LocaleSelect";
 import { clearSession, getSession, type Session } from "@/lib/api";
 import { useI18n, type Key } from "@/lib/i18n";
+import type { Subscription } from "@/lib/subscription";
+import { useApi } from "@/lib/useApi";
 
 const NAV: Array<[href: string, key: Key]> = [
   ["/tableau-de-bord", "nav.dashboard"],
@@ -16,6 +18,8 @@ const NAV: Array<[href: string, key: Key]> = [
   ["/stock", "nav.stock"],
   ["/charges", "nav.expenses"],
   ["/comptabilite", "nav.accounting"],
+  ["/equipe", "nav.team"],
+  ["/abonnement", "nav.subscription"],
 ];
 
 export default function AppLayout({ children }: { children: ReactNode }) {
@@ -23,6 +27,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [session, setSession] = useState<Session | null>(null);
+  const { data: sub } = useApi<Subscription>(session ? "/subscription" : null);
 
   useEffect(() => {
     const s = getSession();
@@ -48,6 +53,12 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       <div className="main">
         <Frieze />
         <main className="content">
+          {sub && !pathname.startsWith("/abonnement") && (!sub.canWrite || (sub.trialDaysLeft !== null && sub.trialDaysLeft <= 7)) && (
+            <p className={`notice no-print sub-banner${sub.canWrite ? " ok" : ""}`} role="status">
+              {sub.canWrite ? t("sub.bannerTrial").replace("{n}", String(sub.trialDaysLeft)) : t("sub.bannerExpired")}{" "}
+              <Link href="/abonnement"><strong>{t("sub.renew")}</strong></Link>
+            </p>
+          )}
           <div className="print-only">{session.companyName} · {new Date().toLocaleDateString()}</div>
           {children}
         </main>

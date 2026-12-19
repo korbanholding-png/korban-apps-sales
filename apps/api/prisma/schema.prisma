@@ -70,6 +70,13 @@ model Company {
   defaultLocale    Locale           @default(fr)
   createdAt        DateTime         @default(now())
 
+  /// Abonnement SaaS (offres et limites : packages/domain/src/plans.ts).
+  plan               PlanCode           @default(PRO)
+  subscriptionStatus SubscriptionStatus @default(TRIALING)
+  trialEndsAt        DateTime?
+  currentPeriodEnd   DateTime?
+  subscriptionPayments SubscriptionPayment[]
+
   memberships      Membership[]
   sites            Site[]
   categories       Category[]
@@ -88,6 +95,36 @@ model Company {
   sequences        DocumentSequence[]
   translations     TranslationOverride[]
   auditLogs        AuditLog[]
+}
+
+enum PlanCode {
+  ESSENTIEL
+  PRO
+  ENTREPRISE
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+/// Paiement d'abonnement enregistré par l'éditeur (Mobile Money, virement…).
+model SubscriptionPayment {
+  id          String   @id @default(uuid())
+  companyId   String
+  plan        PlanCode
+  months      Int
+  amount      BigInt
+  method      String
+  reference   String?
+  periodStart DateTime
+  periodEnd   DateTime
+  createdAt   DateTime @default(now())
+  company     Company  @relation(fields: [companyId], references: [id])
+
+  @@index([companyId])
 }
 
 enum Role {

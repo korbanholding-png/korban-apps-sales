@@ -2,6 +2,7 @@ import { BadRequestException, Body, Controller, Get, NotFoundException, Param, P
 import { z } from "zod";
 import { PrismaService } from "../common/prisma.service.ts";
 import { Roles, Tenant, type TenantContext } from "../common/tenant.ts";
+import { assertLimit } from "../subscription/limits.ts";
 import { parse, toJson } from "../common/validation.ts";
 
 const money = z.number().int().nonnegative();
@@ -78,6 +79,7 @@ export class ProductsController {
   @Post()
   async create(@Tenant() t: TenantContext, @Body() body: unknown) {
     const { units, purchasePrice, salePrice, ...input } = parse(ProductSchema, body);
+    await assertLimit(this.prisma, t, "products");
     const product = await this.prisma.product.create({
       data: {
         ...input,

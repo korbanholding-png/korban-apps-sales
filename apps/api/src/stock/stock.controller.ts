@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Post, Query } from "@nestjs/common";
 import { z } from "zod";
-import { Roles, Tenant, type TenantContext } from "../common/tenant.ts";
+import { RequiresFeature, Roles, Tenant, type TenantContext } from "../common/tenant.ts";
 import { parse, toJson } from "../common/validation.ts";
 import { ReorderService } from "./reorder.service.ts";
 import { StockReportService } from "./stock-report.service.ts";
@@ -42,6 +42,7 @@ export class StockController {
   ) {}
 
   /** Prévisions de réapprovisionnement : quoi commander, combien et quand. */
+  @RequiresFeature("reorder")
   @Get("reorder")
   reorderSuggestions(
     @Tenant() t: TenantContext,
