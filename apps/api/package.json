@@ -9,7 +9,7 @@
     "db:generate": "prisma generate",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/main.js",
-    "test:e2e": "pnpm build && node --test "test/*.test.mjs""
+    "test:e2e": "pnpm build && node --test \"test/*.test.mjs\""
   },
   "dependencies": {
     "@korban/domain": "workspace:*",
