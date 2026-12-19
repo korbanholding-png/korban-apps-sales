@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { JwtModule } from "@nestjs/jwt";
 import { AuthController } from "./auth/auth.controller.ts";
+import { SsoController } from "./auth/sso.controller.ts";
 import { PrismaService } from "./common/prisma.service.ts";
 import { TenantGuard } from "./common/tenant.ts";
 import { ProductsController } from "./products/products.controller.ts";
@@ -33,7 +34,7 @@ if (!secret || secret.length < 32) {
 @Module({
   imports: [JwtModule.register({ secret, signOptions: { expiresIn: "12h" } })],
   controllers: [
-    AuthController, SitesController, ProductsController, StockController, TreasuryController, PartiesController,
+    AuthController, SsoController, SitesController, ProductsController, StockController, TreasuryController, PartiesController,
     SalesController, PurchasesController, ExpensesController, AccountingController, ReportsController,
     SubscriptionController, TeamController, PlatformController,
   ],

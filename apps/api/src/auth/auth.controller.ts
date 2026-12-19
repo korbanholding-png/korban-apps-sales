@@ -1,12 +1,11 @@
 import { Body, ConflictException, Controller, Post, UnauthorizedException } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import bcrypt from "bcryptjs";
-import { TRIAL_DAYS, TRIAL_PLAN } from "@korban/domain";
 import { z } from "zod";
 import { PrismaService } from "../common/prisma.service.ts";
 import { Public } from "../common/tenant.ts";
 import { parse } from "../common/validation.ts";
-import { BASE_EXPENSE_CATEGORIES, BASE_LEDGER } from "./bootstrap.ts";
+import { createCompany } from "./bootstrap.ts";
 
 const RegisterSchema = z.object({
   fullName: z.string().min(2),
@@ -38,55 +37,16 @@ export class AuthController {
       throw new ConflictException("Un compte existe déjà avec cet e-mail");
     }
     const passwordHash = await bcrypt.hash(input.password, 12);
-    const year = new Date().getUTCFullYear();
 
     const { user, company } = await this.prisma.$transaction(async (tx) => {
       const user = await tx.user.create({
         data: { email, passwordHash, fullName: input.fullName, locale: input.locale },
       });
-      const company = await tx.company.create({
-        data: {
-          name: input.companyName,
-          sector: input.sector,
-          fiscalRegime: input.fiscalRegime,
-          defaultLocale: input.locale,
-          // Les microentreprises et l'entreprenant ne collectent pas la TVA.
-          vatSubject: input.fiscalRegime === "SIMPLIFIED" || input.fiscalRegime === "NORMAL",
-          accountingSystem: input.fiscalRegime === "ENTREPRENANT" ? "SMT" : "NORMAL",
-          plan: TRIAL_PLAN,
-          subscriptionStatus: "TRIALING",
-          trialEndsAt: new Date(Date.now() + TRIAL_DAYS * 86_400_000),
-        },
+      const company = await createCompany(tx, {
+        name: input.companyName, sector: input.sector, fiscalRegime: input.fiscalRegime,
+        locale: input.locale, firstSiteName: input.firstSiteName,
       });
       await tx.membership.create({ data: { companyId: company.id, userId: user.id, role: "OWNER" } });
-      const site = await tx.site.create({
-        data: {
-          companyId: company.id,
-          name: input.firstSiteName,
-          type: input.sector === "PHARMACY" ? "PHARMACY" : input.sector === "WAREHOUSE" ? "WAREHOUSE" : "STORE",
-        },
-      });
-      await tx.treasuryAccount.create({
-        data: { companyId: company.id, siteId: site.id, kind: "CASH", name: `Caisse ${site.name}`, accountCode: "5711" },
-      });
-      await tx.ledgerAccount.createMany({
-        data: BASE_LEDGER.map(([code, label]) => ({
-          companyId: company.id, code, label, class: Number(code[0]), isSystem: true,
-        })),
-      });
-      await tx.expenseCategory.createMany({
-        data: BASE_EXPENSE_CATEGORIES.map(([name, accountCode, vatRateBp]) => ({
-          companyId: company.id, name, accountCode, vatRateBp,
-        })),
-      });
-      await tx.fiscalYear.create({
-        data: {
-          companyId: company.id,
-          startsOn: new Date(Date.UTC(year, 0, 1)),
-          endsOn: new Date(Date.UTC(year, 11, 31)),
-          lockedMonths: [],
-        },
-      });
       return { user, company };
     });
 

@@ -23,6 +23,11 @@ export * from './enums.ts';
  */
 export type Company = Prisma.CompanyModel
 /**
+ * Model SsoNonce
+ * Jetons de connexion unique déjà utilisés (anti-rejeu), purgés après expiration.
+ */
+export type SsoNonce = Prisma.SsoNonceModel
+/**
  * Model SubscriptionPayment
  * Paiement d'abonnement enregistré par l'éditeur (Mobile Money, virement…).
  */

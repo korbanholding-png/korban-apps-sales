@@ -32,6 +32,7 @@ export type UserMinAggregateOutputType = {
   fullName: string | null
   locale: $Enums.Locale | null
   createdAt: Date | null
+  externalRef: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -42,6 +43,7 @@ export type UserMaxAggregateOutputType = {
   fullName: string | null
   locale: $Enums.Locale | null
   createdAt: Date | null
+  externalRef: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -52,6 +54,7 @@ export type UserCountAggregateOutputType = {
   fullName: number
   locale: number
   createdAt: number
+  externalRef: number
   _all: number
 }
 
@@ -64,6 +67,7 @@ export type UserMinAggregateInputType = {
   fullName?: true
   locale?: true
   createdAt?: true
+  externalRef?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -74,6 +78,7 @@ export type UserMaxAggregateInputType = {
   fullName?: true
   locale?: true
   createdAt?: true
+  externalRef?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -84,6 +89,7 @@ export type UserCountAggregateInputType = {
   fullName?: true
   locale?: true
   createdAt?: true
+  externalRef?: true
   _all?: true
 }
 
@@ -167,6 +173,7 @@ export type UserGroupByOutputType = {
   fullName: string
   locale: $Enums.Locale | null
   createdAt: Date
+  externalRef: string | null
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -198,6 +205,7 @@ export type UserWhereInput = {
   fullName?: Prisma.StringFilter<"User"> | string
   locale?: Prisma.EnumLocaleNullableFilter<"User"> | $Enums.Locale | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  externalRef?: Prisma.StringNullableFilter<"User"> | string | null
   memberships?: Prisma.MembershipListRelationFilter
 }
 
@@ -209,6 +217,7 @@ export type UserOrderByWithRelationInput = {
   fullName?: Prisma.SortOrder
   locale?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  externalRef?: Prisma.SortOrderInput | Prisma.SortOrder
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
 }
 
@@ -216,6 +225,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   email?: string
   phone?: string
+  externalRef?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -224,7 +234,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   locale?: Prisma.EnumLocaleNullableFilter<"User"> | $Enums.Locale | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
-}, "id" | "email" | "phone">
+}, "id" | "email" | "phone" | "externalRef">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -234,6 +244,7 @@ export type UserOrderByWithAggregationInput = {
   fullName?: Prisma.SortOrder
   locale?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  externalRef?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -250,6 +261,7 @@ export type UserScalarWhereWithAggregatesInput = {
   fullName?: Prisma.StringWithAggregatesFilter<"User"> | string
   locale?: Prisma.EnumLocaleNullableWithAggregatesFilter<"User"> | $Enums.Locale | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
+  externalRef?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
 }
 
 export type UserCreateInput = {
@@ -260,6 +272,7 @@ export type UserCreateInput = {
   fullName: string
   locale?: $Enums.Locale | null
   createdAt?: Date | string
+  externalRef?: string | null
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
 }
 
@@ -271,6 +284,7 @@ export type UserUncheckedCreateInput = {
   fullName: string
   locale?: $Enums.Locale | null
   createdAt?: Date | string
+  externalRef?: string | null
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -282,6 +296,7 @@ export type UserUpdateInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   locale?: Prisma.NullableEnumLocaleFieldUpdateOperationsInput | $Enums.Locale | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
 }
 
@@ -293,6 +308,7 @@ export type UserUncheckedUpdateInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   locale?: Prisma.NullableEnumLocaleFieldUpdateOperationsInput | $Enums.Locale | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -304,6 +320,7 @@ export type UserCreateManyInput = {
   fullName: string
   locale?: $Enums.Locale | null
   createdAt?: Date | string
+  externalRef?: string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -314,6 +331,7 @@ export type UserUpdateManyMutationInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   locale?: Prisma.NullableEnumLocaleFieldUpdateOperationsInput | $Enums.Locale | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -324,6 +342,7 @@ export type UserUncheckedUpdateManyInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   locale?: Prisma.NullableEnumLocaleFieldUpdateOperationsInput | $Enums.Locale | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -334,6 +353,7 @@ export type UserCountOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  externalRef?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -344,6 +364,7 @@ export type UserMaxOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  externalRef?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -354,6 +375,7 @@ export type UserMinOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  externalRef?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -387,6 +409,7 @@ export type UserCreateWithoutMembershipsInput = {
   fullName: string
   locale?: $Enums.Locale | null
   createdAt?: Date | string
+  externalRef?: string | null
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -397,6 +420,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   fullName: string
   locale?: $Enums.Locale | null
   createdAt?: Date | string
+  externalRef?: string | null
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -423,6 +447,7 @@ export type UserUpdateWithoutMembershipsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   locale?: Prisma.NullableEnumLocaleFieldUpdateOperationsInput | $Enums.Locale | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -433,6 +458,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   locale?: Prisma.NullableEnumLocaleFieldUpdateOperationsInput | $Enums.Locale | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -474,6 +500,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   fullName?: boolean
   locale?: boolean
   createdAt?: boolean
+  externalRef?: boolean
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -486,6 +513,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   fullName?: boolean
   locale?: boolean
   createdAt?: boolean
+  externalRef?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -496,6 +524,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   fullName?: boolean
   locale?: boolean
   createdAt?: boolean
+  externalRef?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -506,9 +535,10 @@ export type UserSelectScalar = {
   fullName?: boolean
   locale?: boolean
   createdAt?: boolean
+  externalRef?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "phone" | "passwordHash" | "fullName" | "locale" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "phone" | "passwordHash" | "fullName" | "locale" | "createdAt" | "externalRef", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -529,6 +559,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     fullName: string
     locale: $Enums.Locale | null
     createdAt: Date
+    /**
+     * Identifiant chez une plateforme partenaire (connexion unique).
+     */
+    externalRef: string | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -960,6 +994,7 @@ export interface UserFieldRefs {
   readonly fullName: Prisma.FieldRef<"User", 'String'>
   readonly locale: Prisma.FieldRef<"User", 'Locale'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly externalRef: Prisma.FieldRef<"User", 'String'>
 }
     
 

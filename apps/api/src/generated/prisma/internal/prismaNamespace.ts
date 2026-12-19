@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Company: 'Company',
+  SsoNonce: 'SsoNonce',
   SubscriptionPayment: 'SubscriptionPayment',
   User: 'User',
   Membership: 'Membership',
@@ -443,7 +444,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "company" | "subscriptionPayment" | "user" | "membership" | "membershipSite" | "site" | "category" | "product" | "unitConversion" | "lot" | "stockLevel" | "stockMovement" | "customer" | "supplier" | "treasuryAccount" | "cashSession" | "sale" | "saleLine" | "payment" | "purchase" | "purchaseLine" | "expenseCategory" | "expense" | "recurringExpense" | "ledgerAccount" | "fiscalYear" | "journalEntry" | "journalLine" | "documentSequence" | "translationOverride" | "auditLog"
+    modelProps: "company" | "ssoNonce" | "subscriptionPayment" | "user" | "membership" | "membershipSite" | "site" | "category" | "product" | "unitConversion" | "lot" | "stockLevel" | "stockMovement" | "customer" | "supplier" | "treasuryAccount" | "cashSession" | "sale" | "saleLine" | "payment" | "purchase" | "purchaseLine" | "expenseCategory" | "expense" | "recurringExpense" | "ledgerAccount" | "fiscalYear" | "journalEntry" | "journalLine" | "documentSequence" | "translationOverride" | "auditLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -518,6 +519,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CompanyCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CompanyCountAggregateOutputType> | number
+        }
+      }
+    }
+    SsoNonce: {
+      payload: Prisma.$SsoNoncePayload<ExtArgs>
+      fields: Prisma.SsoNonceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SsoNonceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoNoncePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SsoNonceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoNoncePayload>
+        }
+        findFirst: {
+          args: Prisma.SsoNonceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoNoncePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SsoNonceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoNoncePayload>
+        }
+        findMany: {
+          args: Prisma.SsoNonceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoNoncePayload>[]
+        }
+        create: {
+          args: Prisma.SsoNonceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoNoncePayload>
+        }
+        createMany: {
+          args: Prisma.SsoNonceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SsoNonceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoNoncePayload>[]
+        }
+        delete: {
+          args: Prisma.SsoNonceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoNoncePayload>
+        }
+        update: {
+          args: Prisma.SsoNonceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoNoncePayload>
+        }
+        deleteMany: {
+          args: Prisma.SsoNonceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SsoNonceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SsoNonceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoNoncePayload>[]
+        }
+        upsert: {
+          args: Prisma.SsoNonceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SsoNoncePayload>
+        }
+        aggregate: {
+          args: Prisma.SsoNonceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSsoNonce>
+        }
+        groupBy: {
+          args: Prisma.SsoNonceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SsoNonceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SsoNonceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SsoNonceCountAggregateOutputType> | number
         }
       }
     }
@@ -2798,6 +2873,7 @@ export const CompanyScalarFieldEnum = {
   valuationMethod: 'valuationMethod',
   defaultLocale: 'defaultLocale',
   createdAt: 'createdAt',
+  externalRef: 'externalRef',
   plan: 'plan',
   subscriptionStatus: 'subscriptionStatus',
   trialEndsAt: 'trialEndsAt',
@@ -2805,6 +2881,14 @@ export const CompanyScalarFieldEnum = {
 } as const
 
 export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum]
+
+
+export const SsoNonceScalarFieldEnum = {
+  jti: 'jti',
+  expiresAt: 'expiresAt'
+} as const
+
+export type SsoNonceScalarFieldEnum = (typeof SsoNonceScalarFieldEnum)[keyof typeof SsoNonceScalarFieldEnum]
 
 
 export const SubscriptionPaymentScalarFieldEnum = {
@@ -2830,7 +2914,8 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   fullName: 'fullName',
   locale: 'locale',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  externalRef: 'externalRef'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -3832,6 +3917,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   company?: Prisma.CompanyOmit
+  ssoNonce?: Prisma.SsoNonceOmit
   subscriptionPayment?: Prisma.SubscriptionPaymentOmit
   user?: Prisma.UserOmit
   membership?: Prisma.MembershipOmit
