@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ExportBar } from "@/components/ExportBar";
+import { StockTabs } from "@/components/StockTabs";
 import { Toggle } from "@/components/Toggle";
 import { api } from "@/lib/api";
 import { date, money, qty } from "@/lib/format";
@@ -27,6 +28,7 @@ export default function StockPage() {
     <>
       <div className="head">
         <h1>{t("stock.level")}</h1>
+        <StockTabs />
         <ExportBar
           fileName="stock" title={t("stock.level")} rows={levels ?? []}
           columns={[
