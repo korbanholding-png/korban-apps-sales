@@ -4,6 +4,7 @@ import type { Prisma } from "../generated/prisma/client.ts";
 import { PrismaService } from "../common/prisma.service.ts";
 import { nextNumber } from "../common/sequences.ts";
 import type { TenantContext } from "../common/tenant.ts";
+import { fiscalScope } from "./scope.ts";
 
 type Tx = Prisma.TransactionClient;
 
@@ -18,7 +19,7 @@ export class AccountingService {
    * Passe une écriture générée par les règles métier : exercice ouvert, mois non verrouillé,
    * numéro continu par journal et par exercice. Appelé dans la transaction de l'opération d'origine.
    */
-  async post(tx: Tx, t: TenantContext, entry: DomainEntry, source: { type: string; id: string }) {
+  async post(tx: Tx, t: TenantContext, entry: DomainEntry, source: { type: string; id: string }, opts: { allowLockedMonth?: boolean } = {}) {
     assertBalanced(entry);
     const date = new Date(`${entry.date}T00:00:00Z`);
     const fy = await tx.fiscalYear.findFirst({
@@ -26,7 +27,8 @@ export class AccountingService {
     });
     if (!fy) throw new BadRequestException(`Aucun exercice comptable ne couvre le ${entry.date}`);
     if (fy.status === "LOCKED") throw new BadRequestException("Exercice clôturé : écriture impossible");
-    if (fy.lockedMonths.includes(entry.date.slice(0, 7))) {
+    // Seuls les à-nouveaux, passés à la clôture de l'exercice précédent, peuvent entrer dans un mois déjà clôturé.
+    if (fy.lockedMonths.includes(entry.date.slice(0, 7)) && !(opts.allowLockedMonth && entry.journal === "AN")) {
       throw new BadRequestException(`Le mois ${entry.date.slice(0, 7)} est clôturé`);
     }
     await this.assertCashNotNegative(tx, t, entry);
@@ -86,6 +88,7 @@ export class AccountingService {
    * Les soldes sont présentés au débit ou au crédit selon leur sens.
    */
   async trialBalance(t: TenantContext, from: string, to: string) {
+    const { ids, warnings } = await fiscalScope(this.prisma, t.companyId, to);
     const rows = await this.prisma.$queryRaw<
       Array<{ code: string; label: string | null; before_d: bigint; before_c: bigint; period_d: bigint; period_c: bigint }>
     >`
@@ -97,7 +100,7 @@ export class AccountingService {
       FROM "JournalLine" l
       JOIN "JournalEntry" e ON e.id = l."entryId"
       LEFT JOIN "LedgerAccount" a ON a."companyId" = e."companyId" AND a.code = l."accountCode"
-      WHERE e."companyId" = ${t.companyId} AND e."entryDate" <= ${to}::date
+      WHERE e."companyId" = ${t.companyId} AND e."entryDate" <= ${to}::date AND e."fiscalYearId" = ANY(${ids}::text[])
       GROUP BY l."accountCode", a.label
       ORDER BY l."accountCode"`;
     const side = (d: number, c: number) => (d >= c ? { debit: d - c, credit: 0 } : { debit: 0, credit: c - d });
@@ -113,7 +116,7 @@ export class AccountingService {
     });
     const sum = (f: (a: (typeof accounts)[number]) => number) => accounts.reduce((s, a) => s + f(a), 0);
     return {
-      from, to, accounts,
+      from, to, accounts, warnings,
       totals: {
         opening: { debit: sum((a) => a.opening.debit), credit: sum((a) => a.opening.credit) },
         movements: { debit: sum((a) => a.movements.debit), credit: sum((a) => a.movements.credit) },

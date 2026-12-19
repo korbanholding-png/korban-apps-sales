@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AccountingTabs } from "@/components/AccountingTabs";
 import { ExportBar } from "@/components/ExportBar";
 import { date, isoDay, money } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
@@ -35,6 +36,7 @@ export default function AccountingPage() {
           <button aria-pressed={tab === "ledger"} onClick={() => setTab("ledger")}>{t("acc.ledger")}</button>
         </div>
       </div>
+      <AccountingTabs />
       <div className="row no-print" style={{ alignItems: "flex-end" }}>
         <label style={{ flex: "0 1 180px" }}>{t("acc.from")}<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
         <label style={{ flex: "0 1 180px" }}>{t("acc.to")}<input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>

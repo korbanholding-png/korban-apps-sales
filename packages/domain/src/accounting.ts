@@ -279,7 +279,9 @@ export function vatSettlementEntry(input: {
   collected: Record<string, Xof>;
   /** Soldes débiteurs des comptes 445x de la période, par compte. */
   deductible: Record<string, Xof>;
-}): JournalEntry {
+  /** Crédit de TVA reporté des mois précédents (solde débiteur du 4449), imputé sur la TVA due. */
+  carriedCredit?: Xof;
+}): JournalEntry | null {
   const label = `Centralisation TVA ${input.pieceRef}`;
   const lines: EntryLine[] = [];
   let collected = 0;
@@ -293,7 +295,11 @@ export function vatSettlementEntry(input: {
     deductible += amount;
   }
   const balance = collected - deductible;
-  if (balance > 0) lines.push(cr(ACCOUNTS.tvaDue, label, balance));
+  // Imputation du crédit reporté sur la TVA due du mois, dans la limite de celle-ci.
+  const imputed = balance > 0 ? Math.min(balance, Math.max(0, input.carriedCredit ?? 0)) : 0;
+  if (imputed > 0) lines.push(cr(ACCOUNTS.creditTva, `Imputation du crédit de TVA ${input.pieceRef}`, imputed));
+  if (balance - imputed > 0) lines.push(cr(ACCOUNTS.tvaDue, label, balance - imputed));
   if (balance < 0) lines.push(dr(ACCOUNTS.creditTva, label, -balance));
+  if (lines.every((l) => l.debit === 0 && l.credit === 0)) return null;
   return finalize({ journal: "OD", date: input.date, pieceRef: input.pieceRef, label, lines });
 }

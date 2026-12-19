@@ -11,6 +11,7 @@ import { StockReportService } from "./stock/stock-report.service.ts";
 import { StockService } from "./stock/stock.service.ts";
 import { AccountingController } from "./accounting/accounting.controller.ts";
 import { AccountingService } from "./accounting/accounting.service.ts";
+import { ClosingService } from "./accounting/closing.service.ts";
 import { ExpensesController } from "./expenses/expenses.controller.ts";
 import { PartiesController } from "./parties/parties.controller.ts";
 import { PurchasesController } from "./purchases/purchases.controller.ts";
@@ -31,6 +32,6 @@ if (!secret || secret.length < 32) {
     AuthController, SitesController, ProductsController, StockController, TreasuryController, PartiesController,
     SalesController, PurchasesController, ExpensesController, AccountingController, ReportsController,
   ],
-  providers: [PrismaService, StockService, StockReportService, AccountingService, SalesService, PurchasesService, { provide: APP_GUARD, useClass: TenantGuard }],
+  providers: [PrismaService, StockService, StockReportService, AccountingService, ClosingService, SalesService, PurchasesService, { provide: APP_GUARD, useClass: TenantGuard }],
 })
 export class AppModule {}
