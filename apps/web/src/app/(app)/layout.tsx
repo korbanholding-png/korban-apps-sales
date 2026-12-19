@@ -1,0 +1,52 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState, type ReactNode } from "react";
+import { Frieze } from "@/components/Frieze";
+import { LocaleSelect } from "@/components/LocaleSelect";
+import { clearSession, getSession, type Session } from "@/lib/api";
+import { useI18n, type Key } from "@/lib/i18n";
+
+const NAV: Array<[href: string, key: Key]> = [
+  ["/tableau-de-bord", "nav.dashboard"],
+  ["/ventes", "nav.sales"],
+  ["/produits", "nav.products"],
+  ["/stock", "nav.stock"],
+  ["/charges", "nav.expenses"],
+];
+
+export default function AppLayout({ children }: { children: ReactNode }) {
+  const { t } = useI18n();
+  const pathname = usePathname();
+  const router = useRouter();
+  const [session, setSession] = useState<Session | null>(null);
+
+  useEffect(() => {
+    const s = getSession();
+    if (!s) router.replace("/connexion");
+    else setSession(s);
+  }, [router]);
+
+  if (!session) return null;
+
+  return (
+    <div className="shell">
+      <nav className="sidebar" aria-label="Navigation">
+        <div className="brand">{t("appName")}</div>
+        <div className="company">{session.companyName}</div>
+        {NAV.map(([href, key]) => (
+          <Link key={href} href={href} aria-current={pathname.startsWith(href) ? "page" : undefined}>{t(key)}</Link>
+        ))}
+        <div className="bottom">
+          <LocaleSelect />
+          <button className="link" onClick={() => { clearSession(); router.replace("/connexion"); }}>{t("nav.logout")}</button>
+        </div>
+      </nav>
+      <div className="main">
+        <Frieze />
+        <main className="content">{children}</main>
+      </div>
+    </div>
+  );
+}

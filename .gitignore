@@ -5,3 +5,4 @@ dist
 coverage
 .next
 src/generated
+*.tsbuildinfo
