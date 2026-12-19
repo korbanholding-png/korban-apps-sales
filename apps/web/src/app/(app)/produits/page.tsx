@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ExportBar } from "@/components/ExportBar";
 import { Toggle } from "@/components/Toggle";
 import { api } from "@/lib/api";
 import { money } from "@/lib/format";
@@ -21,7 +22,19 @@ export default function ProductsPage() {
     <>
       <div className="head">
         <h1>{t("nav.products")}</h1>
-        <input type="search" placeholder={`${t("common.search")} (${t("prod.name")}, ${t("prod.barcode")})`} value={q} onChange={(e) => setQ(e.target.value)} style={{ minWidth: 280 }} />
+        <ExportBar
+          fileName="produits" title={t("nav.products")} rows={data ?? []}
+          columns={[
+            { header: t("prod.sku"), value: (p) => p.sku, width: 14 },
+            { header: t("prod.name"), value: (p) => p.name },
+            { header: t("prod.barcode"), value: (p) => p.barcode, width: 18 },
+            { header: t("prod.salePrice"), value: (p) => p.salePrice, numeric: true },
+            { header: t("prod.purchasePrice"), value: (p) => p.purchasePrice, numeric: true },
+            { header: `${t("prod.vat")} %`, value: (p) => p.vatRateBp / 100, numeric: true },
+            { header: t("prod.threshold"), value: (p) => Number(p.reorderThreshold), numeric: true },
+          ]}
+        />
+        <input className="no-print" type="search" placeholder={`${t("common.search")} (${t("prod.name")}, ${t("prod.barcode")})`} value={q} onChange={(e) => setQ(e.target.value)} style={{ minWidth: 280 }} />
       </div>
       <Toggle label={t("prod.new")}>{(close) => <ProductForm onDone={() => { close(); reload(); }} onCancel={close} />}</Toggle>
       {error && <p className="error">{error}</p>}

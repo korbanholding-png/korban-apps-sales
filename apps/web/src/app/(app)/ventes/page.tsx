@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ExportBar } from "@/components/ExportBar";
 import { useState } from "react";
 import { date, money } from "@/lib/format";
 import { useI18n, type Key } from "@/lib/i18n";
@@ -22,7 +23,22 @@ export default function SalesPage() {
     <>
       <div className="head">
         <h1>{t("nav.sales")}</h1>
-        <Link href="/ventes/nouvelle"><button className="accent">+ {t("sale.new")}</button></Link>
+        <div className="row" style={{ flex: "none" }}>
+          <ExportBar
+            fileName="ventes" title={t("nav.sales")} rows={data ?? []}
+            columns={[
+              { header: t("sale.number"), value: (s) => s.number, width: 18 },
+              { header: t("common.date"), value: (s) => s.issuedAt.slice(0, 10), width: 12 },
+              { header: "Type", value: (s) => t(DOC_KEY[s.docType]), width: 16 },
+              { header: t("sale.customer"), value: (s) => s.customer?.name ?? t("sale.noCustomer") },
+              { header: "HT", value: (s) => (s.docType === "CREDIT_NOTE" ? -s.totalHt : s.totalHt), numeric: true },
+              { header: t("prod.vat"), value: (s) => (s.docType === "CREDIT_NOTE" ? -s.totalVat : s.totalVat), numeric: true },
+              { header: "TTC", value: (s) => (s.docType === "CREDIT_NOTE" ? -s.totalTtc : s.totalTtc), numeric: true },
+              { header: t("sale.fne"), value: (s) => (s.fneStatus === "NOT_REQUIRED" ? "" : t(`sale.fne.${s.fneStatus}` as Key)), width: 16 },
+            ]}
+          />
+          <Link href="/ventes/nouvelle" className="no-print"><button className="accent">+ {t("sale.new")}</button></Link>
+        </div>
       </div>
       <div className="seg" role="group" style={{ alignSelf: "flex-start" }}>
         {(["", "TICKET", "INVOICE", "CREDIT_NOTE"] as const).map((k) => (

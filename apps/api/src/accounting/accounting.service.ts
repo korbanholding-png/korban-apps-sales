@@ -29,6 +29,7 @@ export class AccountingService {
     if (fy.lockedMonths.includes(entry.date.slice(0, 7))) {
       throw new BadRequestException(`Le mois ${entry.date.slice(0, 7)} est clôturé`);
     }
+    await this.assertCashNotNegative(tx, t, entry);
     const number = await nextNumber(tx, t.companyId, `JE-${fy.id}-${entry.journal}`);
     return tx.journalEntry.create({
       data: {
@@ -54,6 +55,30 @@ export class AccountingService {
         },
       },
     });
+  }
+
+  /**
+   * Une caisse (57x) ne peut pas avoir un solde créditeur : on ne sort pas plus d'espèces qu'il n'y en a.
+   * Un solde créditeur en caisse est une anomalie relevée par tout contrôle fiscal.
+   */
+  private async assertCashNotNegative(tx: Tx, t: TenantContext, entry: DomainEntry) {
+    const net = new Map<string, number>();
+    for (const l of entry.lines) {
+      if (l.account.startsWith("57")) net.set(l.account, (net.get(l.account) ?? 0) + l.debit - l.credit);
+    }
+    for (const [account, change] of net) {
+      if (change >= 0) continue;
+      // Verrou sur le compte de trésorerie : deux sorties simultanées ne peuvent pas vider la caisse deux fois.
+      await tx.$queryRaw`SELECT id FROM "TreasuryAccount" WHERE "companyId" = ${t.companyId} AND "accountCode" = ${account} FOR UPDATE`;
+      const [row] = await tx.$queryRaw<Array<{ balance: bigint | null }>>`
+        SELECT SUM(l.debit - l.credit)::bigint AS balance
+        FROM "JournalLine" l JOIN "JournalEntry" e ON e.id = l."entryId"
+        WHERE e."companyId" = ${t.companyId} AND l."accountCode" = ${account}`;
+      const balance = Number(row?.balance ?? 0);
+      if (balance + change < 0) {
+        throw new BadRequestException(`Espèces insuffisantes en caisse ${account} : solde ${balance} F, sortie ${-change} F`);
+      }
+    }
   }
 
   /**

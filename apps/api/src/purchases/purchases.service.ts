@@ -117,11 +117,70 @@ export class PurchasesService {
     });
   }
 
+  /** Liste des achats avec le montant déjà réglé au fournisseur. */
+  async list(t: TenantContext, q: { status?: string }) {
+    const rows = await this.prisma.purchase.findMany({
+      where: {
+        companyId: t.companyId,
+        ...(t.siteIds ? { siteId: { in: t.siteIds } } : {}),
+        ...(q.status ? { status: q.status as never } : {}),
+      },
+      include: { supplier: { select: { name: true } }, site: { select: { name: true } } },
+      orderBy: { orderedAt: "desc" },
+      take: 200,
+    });
+    const bal = await this.balances(t, rows.map((r) => r.id));
+    return rows.map((r) => ({ ...r, payable: bal.get(r.id)?.due ?? 0, paidAmount: bal.get(r.id)?.paid ?? 0 }));
+  }
+
+  async get(t: TenantContext, id: string) {
+    const purchase = await this.prisma.purchase.findFirst({
+      where: { id, companyId: t.companyId },
+      include: {
+        supplier: true, site: { select: { name: true } },
+        lines: { include: { product: { select: { name: true, sku: true, trackLots: true } } } },
+      },
+    });
+    if (!purchase) throw new NotFoundException("Achat introuvable");
+    assertSiteAccess(t, purchase.siteId);
+    const bal = (await this.balances(t, [id])).get(id);
+    return { ...purchase, payable: bal?.due ?? 0, paidAmount: bal?.paid ?? 0 };
+  }
+
+  /**
+   * Dette et règlements de chaque achat, lus dans la comptabilité :
+   * crédits du 401 des réceptions (dû) et débits du 401 des règlements (payé).
+   */
+  private async balances(t: TenantContext, ids: string[]) {
+    const map = new Map<string, { due: number; paid: number }>();
+    if (!ids.length) return map;
+    const lines = await this.prisma.journalLine.findMany({
+      where: {
+        accountCode: { startsWith: "401" },
+        entry: { companyId: t.companyId, sourceType: { in: ["Purchase", "PurchasePayment"] }, sourceId: { in: ids } },
+      },
+      select: { debit: true, credit: true, entry: { select: { sourceId: true } } },
+    });
+    for (const l of lines) {
+      const cur = map.get(l.entry.sourceId!) ?? { due: 0, paid: 0 };
+      cur.due += Number(l.credit);
+      cur.paid += Number(l.debit);
+      map.set(l.entry.sourceId!, cur);
+    }
+    return map;
+  }
+
   /** Règlement fournisseur : D 401 / C trésorerie. */
   pay(t: TenantContext, purchaseId: string, req: { treasuryAccountId: string; amount: number; date?: string; reference?: string }) {
     return this.prisma.$transaction(async (tx) => {
       const purchase = await tx.purchase.findFirst({ where: { id: purchaseId, companyId: t.companyId } });
       if (!purchase) throw new NotFoundException("Achat introuvable");
+      if (purchase.status === "ORDERED" || purchase.status === "CANCELLED") {
+        throw new BadRequestException("Réglez un achat après sa réception");
+      }
+      const bal = (await this.balances(t, [purchase.id])).get(purchase.id) ?? { due: 0, paid: 0 };
+      const due = bal.due - bal.paid;
+      if (req.amount > due) throw new BadRequestException(`Montant supérieur au reste à payer (${due} F)`);
       const account = await tx.treasuryAccount.findFirst({ where: { id: req.treasuryAccountId, companyId: t.companyId } });
       if (!account) throw new NotFoundException("Compte de trésorerie introuvable");
       return this.accounting.post(tx, t, supplierPaymentEntry({

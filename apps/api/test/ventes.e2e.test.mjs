@@ -78,6 +78,20 @@ describe("Ventes, achats, charges et comptabilité", () => {
     assert.ok(c.value > 30000, JSON.stringify(c));
   });
 
+  it("suit le reste à payer d'un achat et refuse un trop-payé", async () => {
+    const list = ok(await call("GET", "/purchases", null, owner), 200);
+    const po = list[0];
+    assert.equal(po.status, "RECEIVED");
+    assert.equal(po.payable, 64400); // 35 400 chips TTC + 27 000 paracétamol + 2 000 transport
+    const caisseId = (await call("GET", "/treasury-accounts", null, owner)).body.find((a) => a.kind === "CASH").id;
+    const tooMuch = await call("POST", `/purchases/${po.id}/pay`, { treasuryAccountId: caisseId, amount: 70000 }, owner);
+    assert.equal(tooMuch.status, 400);
+    ok(await call("POST", `/purchases/${po.id}/pay`, { treasuryAccountId: orange.id, amount: 4400 }, owner));
+    const detail = ok(await call("GET", `/purchases/${po.id}`, null, owner), 200);
+    assert.equal(detail.paidAmount, 4400);
+    assert.equal(detail.lines.length, 2);
+  });
+
   it("encaisse un ticket en espèces et Mobile Money, sort le lot qui périme en premier", async () => {
     const sale = ok(await call("POST", "/sales", {
       siteId: site, docType: "TICKET",
@@ -126,8 +140,12 @@ describe("Ventes, achats, charges et comptabilité", () => {
     const cats = (await call("GET", "/expense-categories", null, owner)).body;
     const loyer = cats.find((c) => c.name === "Loyer");
     const elec = cats.find((c) => c.name === "Électricité");
-    const rent = ok(await call("POST", "/expenses", { categoryId: loyer.id, label: "Loyer du mois", amountHt: 100000, treasuryAccountId: caisse.id }, owner));
-    assert.match(rent.label, new RegExp(`^CH-${year}-000001`));
+    // La caisse ne contient que 5 000 F : un loyer de 100 000 F en espèces est refusé.
+    const tooMuch = await call("POST", "/expenses", { categoryId: loyer.id, label: "Loyer du mois", amountHt: 100000, treasuryAccountId: caisse.id }, owner);
+    assert.equal(tooMuch.status, 400);
+    assert.match(tooMuch.body.message, /Espèces insuffisantes/);
+    const rent = ok(await call("POST", "/expenses", { categoryId: loyer.id, label: "Loyer du mois", amountHt: 100000, supplierId: supplier }, owner));
+    assert.match(rent.label, new RegExp(`^CH-${year}-0000`));
     const unpaid = await call("POST", "/expenses", { categoryId: elec.id, label: "Facture CIE", amountHt: 20000 }, owner);
     assert.equal(unpaid.status, 400); // fournisseur obligatoire pour une charge à payer
     const cie = ok(await call("POST", "/expenses", { categoryId: elec.id, label: "Facture CIE", amountHt: 20000, supplierId: supplier }, owner));
@@ -139,16 +157,15 @@ describe("Ventes, achats, charges et comptabilité", () => {
     assert.equal(tb.totals.movements.debit, tb.totals.movements.credit);
     assert.equal(tb.totals.closing.debit, tb.totals.closing.credit);
     const acc = (code) => tb.accounts.find((a) => a.code === code);
-    assert.equal(acc("5711").closing.debit, 0); // 5 000 encaissés − 100 000 de loyer → solde créditeur
-    assert.equal(acc("5711").closing.credit, 95000);
-    assert.equal(acc("551").closing.debit, 3000);
+    assert.equal(acc("5711").closing.debit, 5000); // la caisse ne passe jamais au crédit
+    assert.equal(acc("551").closing.credit, 1400); // 3 000 encaissés − 4 400 réglés au fournisseur
     assert.equal(acc("622").closing.debit, 100000);
     assert.equal(acc("4454").closing.debit, 3600);
     assert.equal(acc("411").closing.debit, 0); // facture annulée par l'avoir
     const ledger = ok(await call("GET", `/accounting/ledger?account=401&from=${year}-01-01&to=${year}-12-31`, null, owner), 200);
     assert.ok(ledger.length >= 2, JSON.stringify(ledger));
     // Achat (35 400 chips TTC + 27 000 paracétamol + 2 000 transport) + CIE 23 600 TTC
-    assert.equal(ledger.at(-1).balance, -88000);
+    assert.equal(ledger.at(-1).balance, -183600); // après le règlement de 4 400, loyer de 100 000 à payer
   });
 
   it("calcule le bénéfice net du tableau de bord", async () => {
