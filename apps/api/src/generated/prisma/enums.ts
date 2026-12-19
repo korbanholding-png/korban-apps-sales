@@ -64,6 +64,25 @@ export const Locale = {
 export type Locale = (typeof Locale)[keyof typeof Locale]
 
 
+export const PlanCode = {
+  ESSENTIEL: 'ESSENTIEL',
+  PRO: 'PRO',
+  ENTREPRISE: 'ENTREPRISE'
+} as const
+
+export type PlanCode = (typeof PlanCode)[keyof typeof PlanCode]
+
+
+export const SubscriptionStatus = {
+  TRIALING: 'TRIALING',
+  ACTIVE: 'ACTIVE',
+  PAST_DUE: 'PAST_DUE',
+  CANCELED: 'CANCELED'
+} as const
+
+export type SubscriptionStatus = (typeof SubscriptionStatus)[keyof typeof SubscriptionStatus]
+
+
 export const Role = {
   OWNER: 'OWNER',
   SITE_MANAGER: 'SITE_MANAGER',

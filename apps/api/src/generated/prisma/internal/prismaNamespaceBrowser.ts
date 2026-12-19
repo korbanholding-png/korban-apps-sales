@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Company: 'Company',
+  SubscriptionPayment: 'SubscriptionPayment',
   User: 'User',
   Membership: 'Membership',
   MembershipSite: 'MembershipSite',
@@ -116,10 +117,30 @@ export const CompanyScalarFieldEnum = {
   inventoryMethod: 'inventoryMethod',
   valuationMethod: 'valuationMethod',
   defaultLocale: 'defaultLocale',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  plan: 'plan',
+  subscriptionStatus: 'subscriptionStatus',
+  trialEndsAt: 'trialEndsAt',
+  currentPeriodEnd: 'currentPeriodEnd'
 } as const
 
 export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum]
+
+
+export const SubscriptionPaymentScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  plan: 'plan',
+  months: 'months',
+  amount: 'amount',
+  method: 'method',
+  reference: 'reference',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  createdAt: 'createdAt'
+} as const
+
+export type SubscriptionPaymentScalarFieldEnum = (typeof SubscriptionPaymentScalarFieldEnum)[keyof typeof SubscriptionPaymentScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {

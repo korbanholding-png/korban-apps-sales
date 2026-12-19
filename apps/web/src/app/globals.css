@@ -138,3 +138,14 @@ th.col-final { color: var(--blue); }
 .month-name { font-weight: 600; text-transform: capitalize; }
 .notice { background: #fbeee6; color: var(--terracotta); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
 .notice.ok { background: #e5f2ea; color: var(--ok); }
+
+/* Abonnement */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.plan { display: flex; flex-direction: column; gap: 8px; }
+.plan h2 { margin: 0; font-family: var(--font-head); }
+.plan .price { font-family: var(--font-head); font-size: 28px; font-weight: 700; color: var(--indigo); }
+.plan .price span { font-size: 14px; color: var(--muted); font-weight: 500; }
+.plan ul { margin: 8px 0; padding-inline-start: 18px; flex: 1; line-height: 1.6; }
+.plan.mine { border: 2px solid var(--indigo); box-shadow: 0 0 0 4px var(--indigo-soft); }
+.sub-banner { margin: 0 0 16px; }
+@media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }

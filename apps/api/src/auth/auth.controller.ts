@@ -1,6 +1,7 @@
 import { Body, ConflictException, Controller, Post, UnauthorizedException } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import bcrypt from "bcryptjs";
+import { TRIAL_DAYS, TRIAL_PLAN } from "@korban/domain";
 import { z } from "zod";
 import { PrismaService } from "../common/prisma.service.ts";
 import { Public } from "../common/tenant.ts";
@@ -52,6 +53,9 @@ export class AuthController {
           // Les microentreprises et l'entreprenant ne collectent pas la TVA.
           vatSubject: input.fiscalRegime === "SIMPLIFIED" || input.fiscalRegime === "NORMAL",
           accountingSystem: input.fiscalRegime === "ENTREPRENANT" ? "SMT" : "NORMAL",
+          plan: TRIAL_PLAN,
+          subscriptionStatus: "TRIALING",
+          trialEndsAt: new Date(Date.now() + TRIAL_DAYS * 86_400_000),
         },
       });
       await tx.membership.create({ data: { companyId: company.id, userId: user.id, role: "OWNER" } });

@@ -21,6 +21,9 @@ import { ReportsController } from "./reports/reports.controller.ts";
 import { SalesController } from "./sales/sales.controller.ts";
 import { SalesService } from "./sales/sales.service.ts";
 import { TreasuryController } from "./treasury/treasury.controller.ts";
+import { PlatformController } from "./subscription/platform.controller.ts";
+import { SubscriptionController } from "./subscription/subscription.controller.ts";
+import { TeamController } from "./subscription/team.controller.ts";
 
 const secret = process.env.JWT_SECRET;
 if (!secret || secret.length < 32) {
@@ -32,6 +35,7 @@ if (!secret || secret.length < 32) {
   controllers: [
     AuthController, SitesController, ProductsController, StockController, TreasuryController, PartiesController,
     SalesController, PurchasesController, ExpensesController, AccountingController, ReportsController,
+    SubscriptionController, TeamController, PlatformController,
   ],
   providers: [PrismaService, StockService, StockReportService, ReorderService, AccountingService, ClosingService, SalesService, PurchasesService, { provide: APP_GUARD, useClass: TenantGuard }],
 })

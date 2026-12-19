@@ -3,6 +3,7 @@ import { z } from "zod";
 import { PrismaService } from "../common/prisma.service.ts";
 import { Roles, Tenant, type TenantContext } from "../common/tenant.ts";
 import { parse } from "../common/validation.ts";
+import { assertLimit } from "../subscription/limits.ts";
 
 const SiteSchema = z.object({
   name: z.string().min(2),
@@ -24,8 +25,9 @@ export class SitesController {
 
   @Roles("OWNER")
   @Post()
-  create(@Tenant() t: TenantContext, @Body() body: unknown) {
+  async create(@Tenant() t: TenantContext, @Body() body: unknown) {
     const input = parse(SiteSchema, body);
+    await assertLimit(this.prisma, t, "sites");
     return this.prisma.site.create({ data: { ...input, companyId: t.companyId } });
   }
 }

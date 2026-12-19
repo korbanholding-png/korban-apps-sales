@@ -376,10 +376,6 @@ export type LotUncheckedUpdateManyWithoutProductNestedInput = {
   deleteMany?: Prisma.LotScalarWhereInput | Prisma.LotScalarWhereInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type LotCreateNestedOneWithoutStockLevelsInput = {
   create?: Prisma.XOR<Prisma.LotCreateWithoutStockLevelsInput, Prisma.LotUncheckedCreateWithoutStockLevelsInput>
   connectOrCreate?: Prisma.LotCreateOrConnectWithoutStockLevelsInput
