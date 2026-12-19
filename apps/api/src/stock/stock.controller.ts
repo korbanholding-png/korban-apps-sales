@@ -1,0 +1,61 @@
+import { Body, Controller, Get, Post, Query } from "@nestjs/common";
+import { z } from "zod";
+import { Roles, Tenant, type TenantContext } from "../common/tenant.ts";
+import { parse, toJson } from "../common/validation.ts";
+import { StockService } from "./stock.service.ts";
+
+const qty = z.number().positive();
+
+const MovementSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.enum(["RECEIPT", "OPENING", "CUSTOMER_RETURN"]),
+    siteId: z.uuid(), productId: z.uuid(), quantity: qty,
+    unitCost: z.number().int().nonnegative(),
+    lotNumber: z.string().optional(), expiryDate: z.iso.date().optional(), reason: z.string().optional(),
+  }),
+  z.object({
+    type: z.enum(["LOSS", "INTERNAL_USE", "SUPPLIER_RETURN"]),
+    siteId: z.uuid(), productId: z.uuid(), quantity: qty,
+    lotNumber: z.string().optional(), reason: z.string().min(2, "Motif obligatoire"),
+  }),
+  z.object({
+    type: z.literal("ADJUSTMENT"),
+    siteId: z.uuid(), productId: z.uuid(),
+    /** Écart d'inventaire signé. */
+    quantity: z.number().refine((n) => n !== 0, "Écart nul"),
+    lotNumber: z.string().optional(), reason: z.string().min(2, "Motif obligatoire"),
+  }),
+]);
+
+const TransferSchema = z.object({
+  fromSiteId: z.uuid(), toSiteId: z.uuid(), productId: z.uuid(), quantity: qty, lotNumber: z.string().optional(),
+});
+
+@Controller("stock")
+export class StockController {
+  constructor(private readonly stock: StockService) {}
+
+  @Roles("OWNER", "SITE_MANAGER", "STOREKEEPER")
+  @Post("movements")
+  async move(@Tenant() t: TenantContext, @Body() body: unknown) {
+    const input = parse(MovementSchema, body);
+    const outgoing = input.type === "LOSS" || input.type === "INTERNAL_USE" || input.type === "SUPPLIER_RETURN";
+    return toJson(await this.stock.record(t, { ...input, quantity: outgoing ? -input.quantity : input.quantity }));
+  }
+
+  @Roles("OWNER", "SITE_MANAGER", "STOREKEEPER")
+  @Post("transfers")
+  async transfer(@Tenant() t: TenantContext, @Body() body: unknown) {
+    return toJson(await this.stock.transfer(t, parse(TransferSchema, body)));
+  }
+
+  @Get("levels")
+  async levels(@Tenant() t: TenantContext, @Query("siteId") siteId?: string) {
+    return toJson(await this.stock.levels(t, siteId));
+  }
+
+  @Get("alerts")
+  alerts(@Tenant() t: TenantContext, @Query("days") days?: string) {
+    return this.stock.alerts(t, days ? Number(days) : 30);
+  }
+}

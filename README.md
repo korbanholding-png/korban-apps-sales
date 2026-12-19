@@ -7,7 +7,7 @@ Application mobile et SaaS de gestion de stock, de caisse, de facturation (FNE) 
 | Dossier | Contenu |
 | --- | --- |
 | `packages/domain` | Règles métier pures, testées : calcul TVA et totaux, valorisation CMUP, écritures SYSCOHADA |
-| `apps/api` | API NestJS et base PostgreSQL (schéma Prisma, migrations) |
+| `apps/api` | API NestJS et base PostgreSQL : connexion, entreprises, sites, produits, stock (CMUP, lots, transferts, alertes) |
 | `apps/web` | Back-office Next.js (à venir) |
 | `apps/mobile` | Application React Native / Expo : caisse, scan, inventaire (à venir) |
 
@@ -28,3 +28,10 @@ cd apps/api && pnpm db:migrate # crée les tables dans PostgreSQL
 - Chaque écriture est équilibrée, vérifié par la base à la validation de la transaction.
 
 Cahier des charges : voir le document du projet.
+
+## Tests
+
+```bash
+pnpm test                                   # règles métier
+cd apps/api && pnpm test:e2e                # API sur une base PostgreSQL (DATABASE_URL, JWT_SECRET)
+```
