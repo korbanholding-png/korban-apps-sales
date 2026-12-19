@@ -75,8 +75,8 @@ export default function StockReportPage() {
         <div className="grid kpis">
           <div className="card kpi"><div className="label">{t("rep.initial")}</div><div className="value num">{money(tt.initialValue, locale)}</div></div>
           <div className="card kpi"><div className="label">{t("rep.entries")} / {t("rep.exits")}</div><div className="value num" style={{ fontSize: 20 }}>+{money(tt.entriesValue, locale)}</div><div className="sub num">−{money(tt.exitsValue, locale)}</div></div>
-          <div className="card kpi accent"><div className="label">{t("rep.final")} · {t("rep.purchaseValue")}</div><div className="value num">{money(tt.finalValue, locale)}</div></div>
-          <div className="card kpi"><div className="label">{t("rep.final")} · {t("rep.saleValue")}</div><div className="value num">{money(tt.finalSaleValue, locale)}</div><div className="sub">{t("rep.potentialMargin")} {money(tt.finalSaleValue - tt.finalValue, locale)}</div></div>
+          <div className="card kpi final"><div className="label">{t("rep.final")} · {t("rep.purchaseValue")}</div><div className="value num">{money(tt.finalValue, locale)}</div></div>
+          <div className="card kpi final"><div className="label">{t("rep.final")} · {t("rep.saleValue")}</div><div className="value num">{money(tt.finalSaleValue, locale)}</div><div className="sub">{t("rep.potentialMargin")} {money(tt.finalSaleValue - tt.finalValue, locale)}</div></div>
         </div>
       )}
       <section className="card">
@@ -88,12 +88,12 @@ export default function StockReportPage() {
                 <th colSpan={2} style={{ textAlign: "center" }}>{t("rep.initial")}</th>
                 <th colSpan={2} style={{ textAlign: "center" }}>{t("rep.entries")}</th>
                 <th colSpan={2} style={{ textAlign: "center" }}>{t("rep.exits")}</th>
-                <th colSpan={3} style={{ textAlign: "center" }}>{t("rep.final")}</th>
+                <th colSpan={3} className="col-final" style={{ textAlign: "center" }}>{t("rep.final")}</th>
                 <th rowSpan={2} className="end">{t("rep.revenue")}</th>
               </tr>
               <tr>
                 {["rep.qty", "rep.value", "rep.qty", "rep.value", "rep.qty", "rep.value", "rep.qty", "rep.purchaseValue", "rep.saleValue"].map((k, i) => (
-                  <th key={i} className="end">{t(k as "rep.qty")}</th>
+                  <th key={i} className={i >= 6 ? "end col-final" : "end"}>{t(k as "rep.qty")}</th>
                 ))}
               </tr>
             </thead>
@@ -107,9 +107,9 @@ export default function StockReportPage() {
                   <td className="end num">{m(r.entries.value)}</td>
                   <td className="end num">{q(r.exits.quantity)}</td>
                   <td className="end num">{m(r.exits.value)}</td>
-                  <td className="end num"><strong>{qty(r.final.quantity, locale)}</strong></td>
-                  <td className="end num">{money(r.final.value, locale)}</td>
-                  <td className="end num">{money(r.final.saleValue, locale)}</td>
+                  <td className="end num col-final"><strong>{qty(r.final.quantity, locale)}</strong></td>
+                  <td className="end num col-final">{money(r.final.value, locale)}</td>
+                  <td className="end num col-final">{money(r.final.saleValue, locale)}</td>
                   <td className="end num">{m(r.revenueHt)}</td>
                 </tr>
               ))}
@@ -121,8 +121,8 @@ export default function StockReportPage() {
                   <td /><td className="end num"><strong>{money(tt.initialValue, locale)}</strong></td>
                   <td /><td className="end num"><strong>{money(tt.entriesValue, locale)}</strong></td>
                   <td /><td className="end num"><strong>{money(tt.exitsValue, locale)}</strong></td>
-                  <td /><td className="end num"><strong>{money(tt.finalValue, locale)}</strong></td>
-                  <td className="end num"><strong>{money(tt.finalSaleValue, locale)}</strong></td>
+                  <td className="col-final" /><td className="end num col-final"><strong>{money(tt.finalValue, locale)}</strong></td>
+                  <td className="end num col-final"><strong>{money(tt.finalSaleValue, locale)}</strong></td>
                   <td className="end num"><strong>{money(tt.revenueHt, locale)}</strong></td>
                 </tr>
               </tfoot>
