@@ -168,6 +168,34 @@ describe("Ventes, achats, charges et comptabilité", () => {
     assert.equal(ledger.at(-1).balance, -183600); // après le règlement de 4 400, loyer de 100 000 à payer
   });
 
+  it("produit l'état du stock et la fiche de stock, cohérents avec les niveaux", async () => {
+    const r = ok(await call("GET", `/stock/report?from=${today}&to=${today}`, null, owner), 200);
+    const levels = (await call("GET", "/stock/levels", null, owner)).body;
+    const c = r.products.find((p) => p.productId === chips);
+    const lvl = levels.filter((l) => l.productId === chips);
+    assert.equal(c.initial.quantity, 0);
+    assert.equal(c.entries.quantity, 120); // 100 achetés + 20 revenus par l'avoir
+    assert.ok(c.exits.quantity >= 30); // ticket de 10, facture de 20 (et tickets éventuels)
+    assert.equal(c.final.quantity, lvl.reduce((s, l) => s + Number(l.quantity), 0));
+    assert.equal(c.final.value, lvl.reduce((s, l) => s + Number(l.value), 0));
+    assert.equal(c.final.saleValue, c.final.quantity * 500);
+    assert.equal(c.revenueHt, 4237); // ticket de 10 chips à 500 F TTC ; la facture est annulée par l'avoir
+    assert.equal(c.initial.value + c.entries.value - c.exits.value, c.final.value);
+    assert.equal(r.totals.finalValue, r.products.reduce((s, p) => s + p.final.value, 0));
+    // Période qui commence demain : tout devient stock initial.
+    const later = ok(await call("GET", `/stock/report?from=${inDays(1)}&to=${inDays(2)}`, null, owner), 200);
+    const c2 = later.products.find((p) => p.productId === chips);
+    assert.equal(c2.initial.quantity, c.final.quantity);
+    assert.equal(c2.entries.quantity, 0);
+    const card = ok(await call("GET", `/stock/card/${chips}?from=${today}&to=${today}`, null, owner), 200);
+    assert.equal(card.closing.quantity, c.final.quantity);
+    assert.equal(card.closing.value, c.final.value);
+    assert.ok(card.lines.some((l) => l.label === "Achat" && l.entryQty === 100), JSON.stringify(card.lines));
+    assert.ok(card.lines.some((l) => l.label === "Vente" && l.exitQty === 10));
+    assert.equal(card.lines.reduce((s, l) => s + l.exitQty, 0), c.exits.quantity);
+    assert.equal(card.lines.reduce((s, l) => s + l.entryQty, 0), c.entries.quantity);
+  });
+
   it("calcule le bénéfice net du tableau de bord", async () => {
     const s = ok(await call("GET", `/reports/summary?from=${today}&to=${today}`, null, owner), 200);
     assert.equal(s.revenueHt, 4237 + 3000); // ticket seul, la facture est annulée par l'avoir
