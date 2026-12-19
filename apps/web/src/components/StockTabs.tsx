@@ -11,7 +11,8 @@ export function StockTabs() {
   return (
     <div className="seg no-print" role="group">
       <Link href="/stock"><button aria-pressed={path === "/stock"}>{t("rep.levels")}</button></Link>
-      <Link href="/stock/etat"><button aria-pressed={path !== "/stock"}>{t("rep.title")}</button></Link>
+      <Link href="/stock/etat"><button aria-pressed={path.startsWith("/stock/etat") || path.startsWith("/stock/fiche")}>{t("rep.title")}</button></Link>
+      <Link href="/stock/reappro"><button aria-pressed={path === "/stock/reappro"}>{t("ro.title")}</button></Link>
     </div>
   );
 }

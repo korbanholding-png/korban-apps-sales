@@ -334,6 +334,8 @@ model Supplier {
   address   String?
   taxId     String?
   accountCode String?
+  /// Délai habituel de livraison, en jours (prévisions de réapprovisionnement).
+  leadTimeDays Int     @default(7)
   company   Company    @relation(fields: [companyId], references: [id])
   purchases Purchase[]
   expenses  Expense[]

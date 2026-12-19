@@ -2,6 +2,7 @@ import { Body, Controller, Get, Param, Post, Query } from "@nestjs/common";
 import { z } from "zod";
 import { Roles, Tenant, type TenantContext } from "../common/tenant.ts";
 import { parse, toJson } from "../common/validation.ts";
+import { ReorderService } from "./reorder.service.ts";
 import { StockReportService } from "./stock-report.service.ts";
 import { StockService } from "./stock.service.ts";
 
@@ -37,7 +38,26 @@ export class StockController {
   constructor(
     private readonly stock: StockService,
     private readonly report_: StockReportService,
+    private readonly reorder: ReorderService,
   ) {}
+
+  /** Prévisions de réapprovisionnement : quoi commander, combien et quand. */
+  @Get("reorder")
+  reorderSuggestions(
+    @Tenant() t: TenantContext,
+    @Query("siteId") siteId?: string,
+    @Query("window") window?: string,
+    @Query("cover") cover?: string,
+    @Query("safety") safety?: string,
+  ) {
+    const o = parse(z.object({
+      siteId: z.uuid().optional(),
+      windowDays: z.coerce.number().int().min(7).max(365).default(60),
+      coverDays: z.coerce.number().int().min(1).max(180).default(30),
+      safetyDays: z.coerce.number().int().min(0).max(60).default(3),
+    }), { siteId: siteId || undefined, windowDays: window, coverDays: cover, safetyDays: safety });
+    return this.reorder.suggestions(t, o);
+  }
 
   @Roles("OWNER", "SITE_MANAGER", "STOREKEEPER")
   @Post("movements")

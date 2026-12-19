@@ -20,8 +20,18 @@ export type SupplierModel = runtime.Types.Result.DefaultSelection<Prisma.$Suppli
 
 export type AggregateSupplier = {
   _count: SupplierCountAggregateOutputType | null
+  _avg: SupplierAvgAggregateOutputType | null
+  _sum: SupplierSumAggregateOutputType | null
   _min: SupplierMinAggregateOutputType | null
   _max: SupplierMaxAggregateOutputType | null
+}
+
+export type SupplierAvgAggregateOutputType = {
+  leadTimeDays: number | null
+}
+
+export type SupplierSumAggregateOutputType = {
+  leadTimeDays: number | null
 }
 
 export type SupplierMinAggregateOutputType = {
@@ -33,6 +43,7 @@ export type SupplierMinAggregateOutputType = {
   address: string | null
   taxId: string | null
   accountCode: string | null
+  leadTimeDays: number | null
 }
 
 export type SupplierMaxAggregateOutputType = {
@@ -44,6 +55,7 @@ export type SupplierMaxAggregateOutputType = {
   address: string | null
   taxId: string | null
   accountCode: string | null
+  leadTimeDays: number | null
 }
 
 export type SupplierCountAggregateOutputType = {
@@ -55,9 +67,18 @@ export type SupplierCountAggregateOutputType = {
   address: number
   taxId: number
   accountCode: number
+  leadTimeDays: number
   _all: number
 }
 
+
+export type SupplierAvgAggregateInputType = {
+  leadTimeDays?: true
+}
+
+export type SupplierSumAggregateInputType = {
+  leadTimeDays?: true
+}
 
 export type SupplierMinAggregateInputType = {
   id?: true
@@ -68,6 +89,7 @@ export type SupplierMinAggregateInputType = {
   address?: true
   taxId?: true
   accountCode?: true
+  leadTimeDays?: true
 }
 
 export type SupplierMaxAggregateInputType = {
@@ -79,6 +101,7 @@ export type SupplierMaxAggregateInputType = {
   address?: true
   taxId?: true
   accountCode?: true
+  leadTimeDays?: true
 }
 
 export type SupplierCountAggregateInputType = {
@@ -90,6 +113,7 @@ export type SupplierCountAggregateInputType = {
   address?: true
   taxId?: true
   accountCode?: true
+  leadTimeDays?: true
   _all?: true
 }
 
@@ -131,6 +155,18 @@ export type SupplierAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: SupplierAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: SupplierSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: SupplierMinAggregateInputType
@@ -161,6 +197,8 @@ export type SupplierGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   _count?: SupplierCountAggregateInputType | true
+  _avg?: SupplierAvgAggregateInputType
+  _sum?: SupplierSumAggregateInputType
   _min?: SupplierMinAggregateInputType
   _max?: SupplierMaxAggregateInputType
 }
@@ -174,7 +212,10 @@ export type SupplierGroupByOutputType = {
   address: string | null
   taxId: string | null
   accountCode: string | null
+  leadTimeDays: number
   _count: SupplierCountAggregateOutputType | null
+  _avg: SupplierAvgAggregateOutputType | null
+  _sum: SupplierSumAggregateOutputType | null
   _min: SupplierMinAggregateOutputType | null
   _max: SupplierMaxAggregateOutputType | null
 }
@@ -206,6 +247,7 @@ export type SupplierWhereInput = {
   address?: Prisma.StringNullableFilter<"Supplier"> | string | null
   taxId?: Prisma.StringNullableFilter<"Supplier"> | string | null
   accountCode?: Prisma.StringNullableFilter<"Supplier"> | string | null
+  leadTimeDays?: Prisma.IntFilter<"Supplier"> | number
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
   purchases?: Prisma.PurchaseListRelationFilter
   expenses?: Prisma.ExpenseListRelationFilter
@@ -220,6 +262,7 @@ export type SupplierOrderByWithRelationInput = {
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   taxId?: Prisma.SortOrderInput | Prisma.SortOrder
   accountCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrder
   company?: Prisma.CompanyOrderByWithRelationInput
   purchases?: Prisma.PurchaseOrderByRelationAggregateInput
   expenses?: Prisma.ExpenseOrderByRelationAggregateInput
@@ -237,6 +280,7 @@ export type SupplierWhereUniqueInput = Prisma.AtLeast<{
   address?: Prisma.StringNullableFilter<"Supplier"> | string | null
   taxId?: Prisma.StringNullableFilter<"Supplier"> | string | null
   accountCode?: Prisma.StringNullableFilter<"Supplier"> | string | null
+  leadTimeDays?: Prisma.IntFilter<"Supplier"> | number
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
   purchases?: Prisma.PurchaseListRelationFilter
   expenses?: Prisma.ExpenseListRelationFilter
@@ -251,9 +295,12 @@ export type SupplierOrderByWithAggregationInput = {
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   taxId?: Prisma.SortOrderInput | Prisma.SortOrder
   accountCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrder
   _count?: Prisma.SupplierCountOrderByAggregateInput
+  _avg?: Prisma.SupplierAvgOrderByAggregateInput
   _max?: Prisma.SupplierMaxOrderByAggregateInput
   _min?: Prisma.SupplierMinOrderByAggregateInput
+  _sum?: Prisma.SupplierSumOrderByAggregateInput
 }
 
 export type SupplierScalarWhereWithAggregatesInput = {
@@ -268,6 +315,7 @@ export type SupplierScalarWhereWithAggregatesInput = {
   address?: Prisma.StringNullableWithAggregatesFilter<"Supplier"> | string | null
   taxId?: Prisma.StringNullableWithAggregatesFilter<"Supplier"> | string | null
   accountCode?: Prisma.StringNullableWithAggregatesFilter<"Supplier"> | string | null
+  leadTimeDays?: Prisma.IntWithAggregatesFilter<"Supplier"> | number
 }
 
 export type SupplierCreateInput = {
@@ -278,6 +326,7 @@ export type SupplierCreateInput = {
   address?: string | null
   taxId?: string | null
   accountCode?: string | null
+  leadTimeDays?: number
   company: Prisma.CompanyCreateNestedOneWithoutSuppliersInput
   purchases?: Prisma.PurchaseCreateNestedManyWithoutSupplierInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutSupplierInput
@@ -292,6 +341,7 @@ export type SupplierUncheckedCreateInput = {
   address?: string | null
   taxId?: string | null
   accountCode?: string | null
+  leadTimeDays?: number
   purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutSupplierInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutSupplierInput
 }
@@ -304,6 +354,7 @@ export type SupplierUpdateInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadTimeDays?: Prisma.IntFieldUpdateOperationsInput | number
   company?: Prisma.CompanyUpdateOneRequiredWithoutSuppliersNestedInput
   purchases?: Prisma.PurchaseUpdateManyWithoutSupplierNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutSupplierNestedInput
@@ -318,6 +369,7 @@ export type SupplierUncheckedUpdateInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadTimeDays?: Prisma.IntFieldUpdateOperationsInput | number
   purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutSupplierNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutSupplierNestedInput
 }
@@ -331,6 +383,7 @@ export type SupplierCreateManyInput = {
   address?: string | null
   taxId?: string | null
   accountCode?: string | null
+  leadTimeDays?: number
 }
 
 export type SupplierUpdateManyMutationInput = {
@@ -341,6 +394,7 @@ export type SupplierUpdateManyMutationInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadTimeDays?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SupplierUncheckedUpdateManyInput = {
@@ -352,6 +406,7 @@ export type SupplierUncheckedUpdateManyInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadTimeDays?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SupplierListRelationFilter = {
@@ -373,6 +428,11 @@ export type SupplierCountOrderByAggregateInput = {
   address?: Prisma.SortOrder
   taxId?: Prisma.SortOrder
   accountCode?: Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrder
+}
+
+export type SupplierAvgOrderByAggregateInput = {
+  leadTimeDays?: Prisma.SortOrder
 }
 
 export type SupplierMaxOrderByAggregateInput = {
@@ -384,6 +444,7 @@ export type SupplierMaxOrderByAggregateInput = {
   address?: Prisma.SortOrder
   taxId?: Prisma.SortOrder
   accountCode?: Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrder
 }
 
 export type SupplierMinOrderByAggregateInput = {
@@ -395,6 +456,11 @@ export type SupplierMinOrderByAggregateInput = {
   address?: Prisma.SortOrder
   taxId?: Prisma.SortOrder
   accountCode?: Prisma.SortOrder
+  leadTimeDays?: Prisma.SortOrder
+}
+
+export type SupplierSumOrderByAggregateInput = {
+  leadTimeDays?: Prisma.SortOrder
 }
 
 export type SupplierNullableScalarRelationFilter = {
@@ -484,6 +550,7 @@ export type SupplierCreateWithoutCompanyInput = {
   address?: string | null
   taxId?: string | null
   accountCode?: string | null
+  leadTimeDays?: number
   purchases?: Prisma.PurchaseCreateNestedManyWithoutSupplierInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutSupplierInput
 }
@@ -496,6 +563,7 @@ export type SupplierUncheckedCreateWithoutCompanyInput = {
   address?: string | null
   taxId?: string | null
   accountCode?: string | null
+  leadTimeDays?: number
   purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutSupplierInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutSupplierInput
 }
@@ -538,6 +606,7 @@ export type SupplierScalarWhereInput = {
   address?: Prisma.StringNullableFilter<"Supplier"> | string | null
   taxId?: Prisma.StringNullableFilter<"Supplier"> | string | null
   accountCode?: Prisma.StringNullableFilter<"Supplier"> | string | null
+  leadTimeDays?: Prisma.IntFilter<"Supplier"> | number
 }
 
 export type SupplierCreateWithoutPurchasesInput = {
@@ -548,6 +617,7 @@ export type SupplierCreateWithoutPurchasesInput = {
   address?: string | null
   taxId?: string | null
   accountCode?: string | null
+  leadTimeDays?: number
   company: Prisma.CompanyCreateNestedOneWithoutSuppliersInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutSupplierInput
 }
@@ -561,6 +631,7 @@ export type SupplierUncheckedCreateWithoutPurchasesInput = {
   address?: string | null
   taxId?: string | null
   accountCode?: string | null
+  leadTimeDays?: number
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutSupplierInput
 }
 
@@ -588,6 +659,7 @@ export type SupplierUpdateWithoutPurchasesInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadTimeDays?: Prisma.IntFieldUpdateOperationsInput | number
   company?: Prisma.CompanyUpdateOneRequiredWithoutSuppliersNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutSupplierNestedInput
 }
@@ -601,6 +673,7 @@ export type SupplierUncheckedUpdateWithoutPurchasesInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadTimeDays?: Prisma.IntFieldUpdateOperationsInput | number
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
@@ -612,6 +685,7 @@ export type SupplierCreateWithoutExpensesInput = {
   address?: string | null
   taxId?: string | null
   accountCode?: string | null
+  leadTimeDays?: number
   company: Prisma.CompanyCreateNestedOneWithoutSuppliersInput
   purchases?: Prisma.PurchaseCreateNestedManyWithoutSupplierInput
 }
@@ -625,6 +699,7 @@ export type SupplierUncheckedCreateWithoutExpensesInput = {
   address?: string | null
   taxId?: string | null
   accountCode?: string | null
+  leadTimeDays?: number
   purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutSupplierInput
 }
 
@@ -652,6 +727,7 @@ export type SupplierUpdateWithoutExpensesInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadTimeDays?: Prisma.IntFieldUpdateOperationsInput | number
   company?: Prisma.CompanyUpdateOneRequiredWithoutSuppliersNestedInput
   purchases?: Prisma.PurchaseUpdateManyWithoutSupplierNestedInput
 }
@@ -665,6 +741,7 @@ export type SupplierUncheckedUpdateWithoutExpensesInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadTimeDays?: Prisma.IntFieldUpdateOperationsInput | number
   purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
@@ -676,6 +753,7 @@ export type SupplierCreateManyCompanyInput = {
   address?: string | null
   taxId?: string | null
   accountCode?: string | null
+  leadTimeDays?: number
 }
 
 export type SupplierUpdateWithoutCompanyInput = {
@@ -686,6 +764,7 @@ export type SupplierUpdateWithoutCompanyInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadTimeDays?: Prisma.IntFieldUpdateOperationsInput | number
   purchases?: Prisma.PurchaseUpdateManyWithoutSupplierNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutSupplierNestedInput
 }
@@ -698,6 +777,7 @@ export type SupplierUncheckedUpdateWithoutCompanyInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadTimeDays?: Prisma.IntFieldUpdateOperationsInput | number
   purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutSupplierNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutSupplierNestedInput
 }
@@ -710,6 +790,7 @@ export type SupplierUncheckedUpdateManyWithoutCompanyInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadTimeDays?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -761,6 +842,7 @@ export type SupplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   address?: boolean
   taxId?: boolean
   accountCode?: boolean
+  leadTimeDays?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   purchases?: boolean | Prisma.Supplier$purchasesArgs<ExtArgs>
   expenses?: boolean | Prisma.Supplier$expensesArgs<ExtArgs>
@@ -776,6 +858,7 @@ export type SupplierSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   address?: boolean
   taxId?: boolean
   accountCode?: boolean
+  leadTimeDays?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplier"]>
 
@@ -788,6 +871,7 @@ export type SupplierSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   address?: boolean
   taxId?: boolean
   accountCode?: boolean
+  leadTimeDays?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplier"]>
 
@@ -800,9 +884,10 @@ export type SupplierSelectScalar = {
   address?: boolean
   taxId?: boolean
   accountCode?: boolean
+  leadTimeDays?: boolean
 }
 
-export type SupplierOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "name" | "phone" | "email" | "address" | "taxId" | "accountCode", ExtArgs["result"]["supplier"]>
+export type SupplierOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "name" | "phone" | "email" | "address" | "taxId" | "accountCode" | "leadTimeDays", ExtArgs["result"]["supplier"]>
 export type SupplierInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   purchases?: boolean | Prisma.Supplier$purchasesArgs<ExtArgs>
@@ -832,6 +917,10 @@ export type $SupplierPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     address: string | null
     taxId: string | null
     accountCode: string | null
+    /**
+     * Délai habituel de livraison, en jours (prévisions de réapprovisionnement).
+     */
+    leadTimeDays: number
   }, ExtArgs["result"]["supplier"]>
   composites: {}
 }
@@ -1266,6 +1355,7 @@ export interface SupplierFieldRefs {
   readonly address: Prisma.FieldRef<"Supplier", 'String'>
   readonly taxId: Prisma.FieldRef<"Supplier", 'String'>
   readonly accountCode: Prisma.FieldRef<"Supplier", 'String'>
+  readonly leadTimeDays: Prisma.FieldRef<"Supplier", 'Int'>
 }
     
 

@@ -280,7 +280,8 @@ export const SupplierScalarFieldEnum = {
   email: 'email',
   address: 'address',
   taxId: 'taxId',
-  accountCode: 'accountCode'
+  accountCode: 'accountCode',
+  leadTimeDays: 'leadTimeDays'
 } as const
 
 export type SupplierScalarFieldEnum = (typeof SupplierScalarFieldEnum)[keyof typeof SupplierScalarFieldEnum]
