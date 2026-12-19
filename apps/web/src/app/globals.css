@@ -7,6 +7,8 @@
   --line: #e3d9c6;
   --indigo: #2e3c8c;
   --indigo-soft: #eae3f3;
+  --blue: var(--indigo);
+  --blue-soft: #e6e9f6;
   --terracotta: #b4502a;
   --ok: #2f7a4f;
   --crit: #a3262a;
@@ -117,3 +119,10 @@ button:disabled { opacity: .55; cursor: default; }
   .card { border: 0; }
   .print-only { display: block; font-weight: 600; color: var(--muted); }
 }
+
+/* Stock final en bleu dans l'état du stock (lecture rapide). */
+.col-final { color: var(--blue); background: var(--blue-soft); }
+th.col-final { color: var(--blue); }
+.kpi.final { background: var(--blue-soft); border-color: var(--blue); }
+.kpi.final .value, .kpi.final .label { color: var(--blue); }
+@media print { .col-final, .kpi.final { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
