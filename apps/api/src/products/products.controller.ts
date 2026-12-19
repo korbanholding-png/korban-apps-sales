@@ -52,8 +52,10 @@ export class ProductsController {
             ] }
           : {}),
       },
-      orderBy: { name: "asc" },
+      // Conditionnements (cartons) inclus : la caisse mobile les scanne hors-ligne.
       include: { units: { orderBy: { factor: "asc" } } },
+      orderBy: { name: "asc" },
+      // Recherche : 100 résultats ; catalogue complet pour la copie hors-ligne de la caisse.
       take: q ? 100 : 5000,
     });
     return toJson(products);

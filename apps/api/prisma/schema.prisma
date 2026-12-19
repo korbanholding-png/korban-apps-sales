@@ -417,6 +417,8 @@ model Sale {
   totalTtc         BigInt      @default(0)
   /// Pour un avoir, la vente d'origine ; pour une facture issue d'un ticket, le ticket.
   originId         String?
+  /// Identifiant choisi par l'appareil (caisse hors-ligne) : un renvoi ne crée pas de doublon.
+  clientRef        String?
   fneStatus        FneStatus   @default(NOT_REQUIRED)
   fneReference     String?
   fneQrPayload     String?
@@ -434,6 +436,7 @@ model Sale {
   payments         Payment[]
 
   @@unique([companyId, docType, number])
+  @@unique([companyId, clientRef])
   @@index([companyId, issuedAt])
 }
 

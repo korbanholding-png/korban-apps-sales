@@ -329,6 +329,7 @@ export const SaleScalarFieldEnum = {
   totalVat: 'totalVat',
   totalTtc: 'totalTtc',
   originId: 'originId',
+  clientRef: 'clientRef',
   fneStatus: 'fneStatus',
   fneReference: 'fneReference',
   fneQrPayload: 'fneQrPayload',
