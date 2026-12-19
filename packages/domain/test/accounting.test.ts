@@ -91,9 +91,19 @@ describe("écritures SYSCOHADA", () => {
 
   it("centralisation TVA : TVA due ou crédit", () => {
     const due = vatSettlementEntry({ date: "2026-12-31", pieceRef: "2026-12", collected: { "4431": 5000 }, deductible: { "4452": 3000 } });
-    expect(due.lines.at(-1)).toMatchObject({ account: "4441", credit: 2000 });
+    expect(due!.lines.at(-1)).toMatchObject({ account: "4441", credit: 2000 });
     const credit = vatSettlementEntry({ date: "2026-12-31", pieceRef: "2026-12", collected: { "4431": 1000 }, deductible: { "4452": 3000 } });
-    expect(credit.lines.at(-1)).toMatchObject({ account: "4449", debit: 2000 });
+    expect(credit!.lines.at(-1)).toMatchObject({ account: "4449", debit: 2000 });
+  });
+
+  it("impute le crédit de TVA reporté sur la TVA due du mois suivant", () => {
+    const partial = vatSettlementEntry({ date: "2027-01-31", pieceRef: "2027-01", collected: { "4431": 5000 }, deductible: { "4452": 1000 }, carriedCredit: 2500 })!;
+    expect(partial.lines.find((l) => l.account === "4449")).toMatchObject({ credit: 2500 });
+    expect(partial.lines.find((l) => l.account === "4441")).toMatchObject({ credit: 1500 });
+    const full = vatSettlementEntry({ date: "2027-01-31", pieceRef: "2027-01", collected: { "4431": 5000 }, deductible: {}, carriedCredit: 9000 })!;
+    expect(full.lines.find((l) => l.account === "4449")).toMatchObject({ credit: 5000 });
+    expect(full.lines.find((l) => l.account === "4441")).toBeUndefined();
+    expect(vatSettlementEntry({ date: "2027-01-31", pieceRef: "2027-01", collected: {}, deductible: {} })).toBeNull();
   });
 
   it("refuse une écriture déséquilibrée", () => {

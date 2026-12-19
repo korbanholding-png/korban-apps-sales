@@ -4,6 +4,11 @@
  * Les comptes restent modifiables par le rôle Comptable ; liste à faire valider par un expert-comptable.
  */
 export const BASE_LEDGER: Array<[code: string, label: string]> = [
+  ["101", "Capital social"],
+  ["121", "Report à nouveau créditeur"],
+  ["129", "Report à nouveau débiteur"],
+  ["131", "Résultat net : bénéfice"],
+  ["139", "Résultat net : perte"],
   ["311", "Marchandises"],
   ["401", "Fournisseurs"],
   ["411", "Clients"],

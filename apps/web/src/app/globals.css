@@ -126,3 +126,15 @@ th.col-final { color: var(--blue); }
 .kpi.final { background: var(--blue-soft); border-color: var(--blue); }
 .kpi.final .value, .kpi.final .label { color: var(--blue); }
 @media print { .col-final, .kpi.final { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* États financiers : lignes de totaux et soldes intermédiaires. */
+.stmt-total td { background: var(--indigo-soft); color: var(--indigo); }
+@media print { .stmt-total td { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* Clôtures : grille des mois de l'exercice. */
+.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.month { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface); }
+.month.locked { background: var(--indigo-soft); border-color: transparent; }
+.month-name { font-weight: 600; text-transform: capitalize; }
+.notice { background: #fbeee6; color: var(--terracotta); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+.notice.ok { background: #e5f2ea; color: var(--ok); }
