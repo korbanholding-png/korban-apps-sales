@@ -83,6 +83,7 @@ button:disabled { opacity: .55; cursor: default; }
 .error { color: var(--crit); font-weight: 500; }
 .success { color: var(--ok); font-weight: 500; }
 .muted { color: var(--muted); }
+.print-only { display: none; }
 
 .bars { display: flex; align-items: flex-end; gap: 10px; height: 190px; }
 .bars .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
@@ -108,8 +109,11 @@ button:disabled { opacity: .55; cursor: default; }
 }
 
 @media print {
-  .sidebar, .frieze, .no-print { display: none !important; }
+  .sidebar, .frieze, .no-print, .no-print * { display: none !important; }
+  .content { padding: 0; max-width: none; }
+  .head h1 { font-size: 20px; }
   .shell { display: block; }
   body { background: #fff; }
   .card { border: 0; }
+  .print-only { display: block; font-weight: 600; color: var(--muted); }
 }

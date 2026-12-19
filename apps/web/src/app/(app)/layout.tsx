@@ -11,9 +11,11 @@ import { useI18n, type Key } from "@/lib/i18n";
 const NAV: Array<[href: string, key: Key]> = [
   ["/tableau-de-bord", "nav.dashboard"],
   ["/ventes", "nav.sales"],
+  ["/achats", "nav.purchases"],
   ["/produits", "nav.products"],
   ["/stock", "nav.stock"],
   ["/charges", "nav.expenses"],
+  ["/comptabilite", "nav.accounting"],
 ];
 
 export default function AppLayout({ children }: { children: ReactNode }) {
@@ -45,7 +47,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       </nav>
       <div className="main">
         <Frieze />
-        <main className="content">{children}</main>
+        <main className="content">
+          <div className="print-only">{session.companyName} · {new Date().toLocaleDateString()}</div>
+          {children}
+        </main>
       </div>
     </div>
   );

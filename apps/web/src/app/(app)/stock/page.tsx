@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ExportBar } from "@/components/ExportBar";
 import { Toggle } from "@/components/Toggle";
 import { api } from "@/lib/api";
 import { date, money, qty } from "@/lib/format";
@@ -26,7 +27,19 @@ export default function StockPage() {
     <>
       <div className="head">
         <h1>{t("stock.level")}</h1>
-        <select value={siteId} onChange={(e) => setSiteId(e.target.value)} aria-label={t("common.site")}>
+        <ExportBar
+          fileName="stock" title={t("stock.level")} rows={levels ?? []}
+          columns={[
+            { header: t("prod.sku"), value: (l) => l.product.sku, width: 14 },
+            { header: t("prod.name"), value: (l) => l.product.name },
+            { header: t("common.site"), value: (l) => l.site.name, width: 22 },
+            { header: t("stock.lot"), value: (l) => l.lot?.lotNumber, width: 12 },
+            { header: t("stock.expiry"), value: (l) => l.lot?.expiryDate?.slice(0, 10), width: 12 },
+            { header: t("common.quantity"), value: (l) => Number(l.quantity), numeric: true },
+            { header: t("stock.value"), value: (l) => Number(l.value), numeric: true },
+          ]}
+        />
+        <select className="no-print" value={siteId} onChange={(e) => setSiteId(e.target.value)} aria-label={t("common.site")}>
           <option value="">{t("common.allSites")}</option>
           {sites?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>

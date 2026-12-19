@@ -1,4 +1,4 @@
-import { Body, Controller, Param, Post } from "@nestjs/common";
+import { Body, Controller, Get, Param, Post, Query } from "@nestjs/common";
 import { z } from "zod";
 import { Roles, Tenant, type TenantContext } from "../common/tenant.ts";
 import { parse, toJson } from "../common/validation.ts";
@@ -33,6 +33,16 @@ const PaySchema = z.object({
 @Controller("purchases")
 export class PurchasesController {
   constructor(private readonly purchases: PurchasesService) {}
+
+  @Get()
+  async list(@Tenant() t: TenantContext, @Query("status") status?: string) {
+    return toJson(await this.purchases.list(t, { status }));
+  }
+
+  @Get(":id")
+  async get(@Tenant() t: TenantContext, @Param("id") id: string) {
+    return toJson(await this.purchases.get(t, id));
+  }
 
   @Post()
   async order(@Tenant() t: TenantContext, @Body() body: unknown) {

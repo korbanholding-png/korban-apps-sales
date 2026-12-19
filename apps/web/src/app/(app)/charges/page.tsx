@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { ExportBar } from "@/components/ExportBar";
 import { Toggle } from "@/components/Toggle";
 import { api } from "@/lib/api";
 import { date, money } from "@/lib/format";
@@ -18,7 +19,20 @@ export default function ExpensesPage() {
   const total = data?.reduce((s, e) => s + e.amountHt, 0) ?? 0;
   return (
     <>
-      <div className="head"><h1>{t("nav.expenses")}</h1></div>
+      <div className="head">
+        <h1>{t("nav.expenses")}</h1>
+        <ExportBar
+          fileName="charges" title={t("nav.expenses")} rows={data ?? []}
+          columns={[
+            { header: t("common.date"), value: (e) => e.spentOn.slice(0, 10), width: 12 },
+            { header: t("common.label"), value: (e) => e.label, width: 36 },
+            { header: t("exp.category"), value: (e) => e.category.name, width: 22 },
+            { header: t("acc.account"), value: (e) => e.category.accountCode, width: 10 },
+            { header: "HT", value: (e) => e.amountHt, numeric: true },
+            { header: t("prod.vat"), value: (e) => e.vat, numeric: true },
+          ]}
+        />
+      </div>
       <Toggle label={t("exp.new")}>{(close) => <ExpenseForm onDone={() => { close(); reload(); }} onCancel={close} />}</Toggle>
       {error && <p className="error">{error}</p>}
       <section className="card">
