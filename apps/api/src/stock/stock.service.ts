@@ -14,6 +14,8 @@ export interface MovementRequest {
   quantity: number;
   /** Coût unitaire d'une entrée ; ignoré pour une sortie (CMUP). */
   unitCost?: number;
+  /** Coût total exact d'une entrée (ex. carton de 15 à 2 900 F), prioritaire sur unitCost. */
+  totalCost?: number;
   lotNumber?: string;
   expiryDate?: string;
   reason?: string;
@@ -82,8 +84,14 @@ export class StockService {
         unitCost =
           req.unitCost ??
           (position.quantity > 0 ? roundXof(averageUnitCost(position)) : Number(product.purchasePrice));
-        next = receive(position, req.quantity, unitCost);
-        totalCost = next.value - position.value;
+        if (req.totalCost !== undefined) {
+          totalCost = Math.round(req.totalCost);
+          next = { quantity: position.quantity + req.quantity, value: position.value + totalCost };
+          unitCost = roundXof(totalCost / req.quantity);
+        } else {
+          next = receive(position, req.quantity, unitCost);
+          totalCost = next.value - position.value;
+        }
       } else {
         const out = issue(position, -req.quantity);
         next = out.position;

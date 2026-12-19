@@ -7,11 +7,15 @@ import { money } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import { useApi } from "@/lib/useApi";
 import type { Product } from "../../produits/page";
+import { packsOf, unitLabel } from "@/lib/units";
 
 interface Site { id: string; name: string }
 interface Customer { id: string; name: string }
 interface Treasury { id: string; name: string; kind: "CASH" | "BANK" | "MOBILE_MONEY" }
-interface Line { product: Product; quantity: number }
+interface Line { product: Product; unit: string; quantity: number }
+
+/** Prix du conditionnement choisi (pièce, carton, kg…). */
+const priceOf = (l: Line) => packsOf(l.product).find((p) => p.unit === l.unit)?.salePrice ?? l.product.salePrice;
 
 const METHOD = { CASH: "CASH", BANK: "BANK_TRANSFER", MOBILE_MONEY: "MOBILE_MONEY" } as const;
 
@@ -38,16 +42,16 @@ export default function NewSalePage() {
     if (treasury?.length && !payWith) setPayWith((treasury.find((a) => a.kind === "CASH") ?? treasury[0]).id);
   }, [treasury, payWith]);
 
-  const total = useMemo(() => lines.reduce((s, l) => s + Math.round(l.quantity * l.product.salePrice), 0), [lines]);
+  const total = useMemo(() => lines.reduce((s, l) => s + Math.round(l.quantity * priceOf(l)), 0), [lines]);
   const matches = search.length > 1
     ? products?.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()) || p.sku.toLowerCase().includes(search.toLowerCase())).slice(0, 6) ?? []
     : [];
 
   function add(p: Product) {
     setLines((ls) => {
-      const i = ls.findIndex((l) => l.product.id === p.id);
+      const i = ls.findIndex((l) => l.product.id === p.id && l.unit === p.baseUnit);
       if (i >= 0) return ls.map((l, j) => (j === i ? { ...l, quantity: l.quantity + 1 } : l));
-      return [...ls, { product: p, quantity: 1 }];
+      return [...ls, { product: p, unit: p.baseUnit, quantity: 1 }];
     });
     setSearch("");
   }
@@ -57,8 +61,13 @@ export default function NewSalePage() {
     if (e.key !== "Enter" || !search.trim()) return;
     e.preventDefault();
     try {
-      const r = await api<{ product: Product; factor: number }>(`/products/barcode/${encodeURIComponent(search.trim())}`);
-      setLines((ls) => [...ls, { product: r.product, quantity: r.factor }]);
+      // Code-barres d'un carton : une ligne « 1 carton » au prix du carton.
+      const r = await api<{ product: Product; unit: string; factor: number }>(`/products/barcode/${encodeURIComponent(search.trim())}`);
+      setLines((ls) => {
+        const i = ls.findIndex((l) => l.product.id === r.product.id && l.unit === r.unit);
+        if (i >= 0) return ls.map((l, j) => (j === i ? { ...l, quantity: l.quantity + 1 } : l));
+        return [...ls, { product: r.product, unit: r.unit, quantity: 1 }];
+      });
       setSearch("");
       setError(null);
     } catch {
@@ -76,7 +85,7 @@ export default function NewSalePage() {
       const sale = await api<{ id: string }>("/sales", {
         body: {
           siteId, docType, customerId: customerId || undefined,
-          lines: lines.map((l) => ({ productId: l.product.id, quantity: l.quantity })),
+          lines: lines.map((l) => ({ productId: l.product.id, unit: l.unit, quantity: l.quantity })),
           payments: amount > 0 && account ? [{ treasuryAccountId: account.id, method: METHOD[account.kind], amount }] : [],
         },
       });
@@ -118,17 +127,27 @@ export default function NewSalePage() {
             )}
           </div>
           <table>
-            <thead><tr><th>{t("prod.name")}</th><th className="end">{t("common.quantity")}</th><th className="end">{t("common.price")}</th><th className="end">{t("common.amount")}</th><th /></tr></thead>
+            <thead><tr><th>{t("prod.name")}</th><th>{t("common.unit")}</th><th className="end">{t("common.quantity")}</th><th className="end">{t("common.price")}</th><th className="end">{t("common.amount")}</th><th /></tr></thead>
             <tbody>
               {lines.map((l, i) => (
                 <tr key={i}>
                   <td>{l.product.name}</td>
+                  <td>
+                    {(l.product.units?.length ?? 0) > 0 ? (
+                      <select value={l.unit} aria-label={t("common.unit")}
+                        onChange={(e) => setLines((ls) => ls.map((x, j) => (j === i ? { ...x, unit: e.target.value } : x)))}>
+                        {packsOf(l.product).map((pk) => (
+                          <option key={pk.unit} value={pk.unit}>{unitLabel(pk.unit, locale)}{pk.factor !== 1 ? ` ×${pk.factor}` : ""}</option>
+                        ))}
+                      </select>
+                    ) : <span className="muted">{unitLabel(l.unit, locale)}</span>}
+                  </td>
                   <td className="end">
                     <input type="number" min={0.001} step="any" value={l.quantity} style={{ width: 90, textAlign: "end" }}
                       onChange={(e) => setLines((ls) => ls.map((x, j) => (j === i ? { ...x, quantity: Number(e.target.value) } : x)))} />
                   </td>
-                  <td className="end num">{money(l.product.salePrice, locale)}</td>
-                  <td className="end num">{money(Math.round(l.quantity * l.product.salePrice), locale)}</td>
+                  <td className="end num">{money(priceOf(l), locale)}</td>
+                  <td className="end num">{money(Math.round(l.quantity * priceOf(l)), locale)}</td>
                   <td className="end"><button aria-label={t("common.remove")} onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))} style={{ minHeight: 34, padding: "4px 10px" }}>×</button></td>
                 </tr>
               ))}

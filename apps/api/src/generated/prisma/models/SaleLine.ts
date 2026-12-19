@@ -28,6 +28,7 @@ export type AggregateSaleLine = {
 
 export type SaleLineAvgAggregateOutputType = {
   quantity: runtime.Decimal | null
+  factor: runtime.Decimal | null
   unitPrice: number | null
   discount: number | null
   vatRateBp: number | null
@@ -37,6 +38,7 @@ export type SaleLineAvgAggregateOutputType = {
 
 export type SaleLineSumAggregateOutputType = {
   quantity: runtime.Decimal | null
+  factor: runtime.Decimal | null
   unitPrice: bigint | null
   discount: bigint | null
   vatRateBp: number | null
@@ -52,6 +54,7 @@ export type SaleLineMinAggregateOutputType = {
   label: string | null
   quantity: runtime.Decimal | null
   unit: string | null
+  factor: runtime.Decimal | null
   unitPrice: bigint | null
   discount: bigint | null
   vatRateBp: number | null
@@ -67,6 +70,7 @@ export type SaleLineMaxAggregateOutputType = {
   label: string | null
   quantity: runtime.Decimal | null
   unit: string | null
+  factor: runtime.Decimal | null
   unitPrice: bigint | null
   discount: bigint | null
   vatRateBp: number | null
@@ -82,6 +86,7 @@ export type SaleLineCountAggregateOutputType = {
   label: number
   quantity: number
   unit: number
+  factor: number
   unitPrice: number
   discount: number
   vatRateBp: number
@@ -93,6 +98,7 @@ export type SaleLineCountAggregateOutputType = {
 
 export type SaleLineAvgAggregateInputType = {
   quantity?: true
+  factor?: true
   unitPrice?: true
   discount?: true
   vatRateBp?: true
@@ -102,6 +108,7 @@ export type SaleLineAvgAggregateInputType = {
 
 export type SaleLineSumAggregateInputType = {
   quantity?: true
+  factor?: true
   unitPrice?: true
   discount?: true
   vatRateBp?: true
@@ -117,6 +124,7 @@ export type SaleLineMinAggregateInputType = {
   label?: true
   quantity?: true
   unit?: true
+  factor?: true
   unitPrice?: true
   discount?: true
   vatRateBp?: true
@@ -132,6 +140,7 @@ export type SaleLineMaxAggregateInputType = {
   label?: true
   quantity?: true
   unit?: true
+  factor?: true
   unitPrice?: true
   discount?: true
   vatRateBp?: true
@@ -147,6 +156,7 @@ export type SaleLineCountAggregateInputType = {
   label?: true
   quantity?: true
   unit?: true
+  factor?: true
   unitPrice?: true
   discount?: true
   vatRateBp?: true
@@ -249,6 +259,7 @@ export type SaleLineGroupByOutputType = {
   label: string
   quantity: runtime.Decimal
   unit: string
+  factor: runtime.Decimal
   unitPrice: bigint
   discount: bigint
   vatRateBp: number
@@ -287,6 +298,7 @@ export type SaleLineWhereInput = {
   label?: Prisma.StringFilter<"SaleLine"> | string
   quantity?: Prisma.DecimalFilter<"SaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFilter<"SaleLine"> | string
+  factor?: Prisma.DecimalFilter<"SaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFilter<"SaleLine"> | bigint | number
   discount?: Prisma.BigIntFilter<"SaleLine"> | bigint | number
   vatRateBp?: Prisma.IntFilter<"SaleLine"> | number
@@ -305,6 +317,7 @@ export type SaleLineOrderByWithRelationInput = {
   label?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unit?: Prisma.SortOrder
+  factor?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   vatRateBp?: Prisma.SortOrder
@@ -326,6 +339,7 @@ export type SaleLineWhereUniqueInput = Prisma.AtLeast<{
   label?: Prisma.StringFilter<"SaleLine"> | string
   quantity?: Prisma.DecimalFilter<"SaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFilter<"SaleLine"> | string
+  factor?: Prisma.DecimalFilter<"SaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFilter<"SaleLine"> | bigint | number
   discount?: Prisma.BigIntFilter<"SaleLine"> | bigint | number
   vatRateBp?: Prisma.IntFilter<"SaleLine"> | number
@@ -344,6 +358,7 @@ export type SaleLineOrderByWithAggregationInput = {
   label?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unit?: Prisma.SortOrder
+  factor?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   vatRateBp?: Prisma.SortOrder
@@ -367,6 +382,7 @@ export type SaleLineScalarWhereWithAggregatesInput = {
   label?: Prisma.StringWithAggregatesFilter<"SaleLine"> | string
   quantity?: Prisma.DecimalWithAggregatesFilter<"SaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringWithAggregatesFilter<"SaleLine"> | string
+  factor?: Prisma.DecimalWithAggregatesFilter<"SaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntWithAggregatesFilter<"SaleLine"> | bigint | number
   discount?: Prisma.BigIntWithAggregatesFilter<"SaleLine"> | bigint | number
   vatRateBp?: Prisma.IntWithAggregatesFilter<"SaleLine"> | number
@@ -379,6 +395,7 @@ export type SaleLineCreateInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -397,6 +414,7 @@ export type SaleLineUncheckedCreateInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -409,6 +427,7 @@ export type SaleLineUpdateInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -427,6 +446,7 @@ export type SaleLineUncheckedUpdateInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -442,6 +462,7 @@ export type SaleLineCreateManyInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -454,6 +475,7 @@ export type SaleLineUpdateManyMutationInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -469,6 +491,7 @@ export type SaleLineUncheckedUpdateManyInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -494,6 +517,7 @@ export type SaleLineCountOrderByAggregateInput = {
   label?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unit?: Prisma.SortOrder
+  factor?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   vatRateBp?: Prisma.SortOrder
@@ -503,6 +527,7 @@ export type SaleLineCountOrderByAggregateInput = {
 
 export type SaleLineAvgOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
+  factor?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   vatRateBp?: Prisma.SortOrder
@@ -518,6 +543,7 @@ export type SaleLineMaxOrderByAggregateInput = {
   label?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unit?: Prisma.SortOrder
+  factor?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   vatRateBp?: Prisma.SortOrder
@@ -533,6 +559,7 @@ export type SaleLineMinOrderByAggregateInput = {
   label?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unit?: Prisma.SortOrder
+  factor?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   vatRateBp?: Prisma.SortOrder
@@ -542,6 +569,7 @@ export type SaleLineMinOrderByAggregateInput = {
 
 export type SaleLineSumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
+  factor?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   vatRateBp?: Prisma.SortOrder
@@ -680,6 +708,7 @@ export type SaleLineCreateWithoutProductInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -696,6 +725,7 @@ export type SaleLineUncheckedCreateWithoutProductInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -740,6 +770,7 @@ export type SaleLineScalarWhereInput = {
   label?: Prisma.StringFilter<"SaleLine"> | string
   quantity?: Prisma.DecimalFilter<"SaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFilter<"SaleLine"> | string
+  factor?: Prisma.DecimalFilter<"SaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFilter<"SaleLine"> | bigint | number
   discount?: Prisma.BigIntFilter<"SaleLine"> | bigint | number
   vatRateBp?: Prisma.IntFilter<"SaleLine"> | number
@@ -752,6 +783,7 @@ export type SaleLineCreateWithoutLotInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -768,6 +800,7 @@ export type SaleLineUncheckedCreateWithoutLotInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -806,6 +839,7 @@ export type SaleLineCreateWithoutSaleInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -822,6 +856,7 @@ export type SaleLineUncheckedCreateWithoutSaleInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -862,6 +897,7 @@ export type SaleLineCreateManyProductInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -874,6 +910,7 @@ export type SaleLineUpdateWithoutProductInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -890,6 +927,7 @@ export type SaleLineUncheckedUpdateWithoutProductInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -904,6 +942,7 @@ export type SaleLineUncheckedUpdateManyWithoutProductInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -918,6 +957,7 @@ export type SaleLineCreateManyLotInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -930,6 +970,7 @@ export type SaleLineUpdateWithoutLotInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -946,6 +987,7 @@ export type SaleLineUncheckedUpdateWithoutLotInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -960,6 +1002,7 @@ export type SaleLineUncheckedUpdateManyWithoutLotInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -974,6 +1017,7 @@ export type SaleLineCreateManySaleInput = {
   label: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: string
+  factor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: bigint | number
   discount?: bigint | number
   vatRateBp: number
@@ -986,6 +1030,7 @@ export type SaleLineUpdateWithoutSaleInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1002,6 +1047,7 @@ export type SaleLineUncheckedUpdateWithoutSaleInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1016,6 +1062,7 @@ export type SaleLineUncheckedUpdateManyWithoutSaleInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
+  factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discount?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   vatRateBp?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1033,6 +1080,7 @@ export type SaleLineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   label?: boolean
   quantity?: boolean
   unit?: boolean
+  factor?: boolean
   unitPrice?: boolean
   discount?: boolean
   vatRateBp?: boolean
@@ -1051,6 +1099,7 @@ export type SaleLineSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   label?: boolean
   quantity?: boolean
   unit?: boolean
+  factor?: boolean
   unitPrice?: boolean
   discount?: boolean
   vatRateBp?: boolean
@@ -1069,6 +1118,7 @@ export type SaleLineSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   label?: boolean
   quantity?: boolean
   unit?: boolean
+  factor?: boolean
   unitPrice?: boolean
   discount?: boolean
   vatRateBp?: boolean
@@ -1087,6 +1137,7 @@ export type SaleLineSelectScalar = {
   label?: boolean
   quantity?: boolean
   unit?: boolean
+  factor?: boolean
   unitPrice?: boolean
   discount?: boolean
   vatRateBp?: boolean
@@ -1094,7 +1145,7 @@ export type SaleLineSelectScalar = {
   costAmount?: boolean
 }
 
-export type SaleLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "saleId" | "productId" | "lotId" | "label" | "quantity" | "unit" | "unitPrice" | "discount" | "vatRateBp" | "amount" | "costAmount", ExtArgs["result"]["saleLine"]>
+export type SaleLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "saleId" | "productId" | "lotId" | "label" | "quantity" | "unit" | "factor" | "unitPrice" | "discount" | "vatRateBp" | "amount" | "costAmount", ExtArgs["result"]["saleLine"]>
 export type SaleLineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sale?: boolean | Prisma.SaleDefaultArgs<ExtArgs>
   product?: boolean | Prisma.SaleLine$productArgs<ExtArgs>
@@ -1124,8 +1175,12 @@ export type $SaleLinePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     productId: string | null
     lotId: string | null
     label: string
+    /**
+     * Quantité dans le conditionnement vendu (unit) ; stock sorti = quantity × factor unités de base.
+     */
     quantity: runtime.Decimal
     unit: string
+    factor: runtime.Decimal
     unitPrice: bigint
     discount: bigint
     vatRateBp: number
@@ -1567,6 +1622,7 @@ export interface SaleLineFieldRefs {
   readonly label: Prisma.FieldRef<"SaleLine", 'String'>
   readonly quantity: Prisma.FieldRef<"SaleLine", 'Decimal'>
   readonly unit: Prisma.FieldRef<"SaleLine", 'String'>
+  readonly factor: Prisma.FieldRef<"SaleLine", 'Decimal'>
   readonly unitPrice: Prisma.FieldRef<"SaleLine", 'BigInt'>
   readonly discount: Prisma.FieldRef<"SaleLine", 'BigInt'>
   readonly vatRateBp: Prisma.FieldRef<"SaleLine", 'Int'>

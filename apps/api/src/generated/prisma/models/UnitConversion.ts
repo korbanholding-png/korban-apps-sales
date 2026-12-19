@@ -28,10 +28,14 @@ export type AggregateUnitConversion = {
 
 export type UnitConversionAvgAggregateOutputType = {
   factor: runtime.Decimal | null
+  purchasePrice: number | null
+  salePrice: number | null
 }
 
 export type UnitConversionSumAggregateOutputType = {
   factor: runtime.Decimal | null
+  purchasePrice: bigint | null
+  salePrice: bigint | null
 }
 
 export type UnitConversionMinAggregateOutputType = {
@@ -40,6 +44,8 @@ export type UnitConversionMinAggregateOutputType = {
   unit: string | null
   factor: runtime.Decimal | null
   barcode: string | null
+  purchasePrice: bigint | null
+  salePrice: bigint | null
 }
 
 export type UnitConversionMaxAggregateOutputType = {
@@ -48,6 +54,8 @@ export type UnitConversionMaxAggregateOutputType = {
   unit: string | null
   factor: runtime.Decimal | null
   barcode: string | null
+  purchasePrice: bigint | null
+  salePrice: bigint | null
 }
 
 export type UnitConversionCountAggregateOutputType = {
@@ -56,16 +64,22 @@ export type UnitConversionCountAggregateOutputType = {
   unit: number
   factor: number
   barcode: number
+  purchasePrice: number
+  salePrice: number
   _all: number
 }
 
 
 export type UnitConversionAvgAggregateInputType = {
   factor?: true
+  purchasePrice?: true
+  salePrice?: true
 }
 
 export type UnitConversionSumAggregateInputType = {
   factor?: true
+  purchasePrice?: true
+  salePrice?: true
 }
 
 export type UnitConversionMinAggregateInputType = {
@@ -74,6 +88,8 @@ export type UnitConversionMinAggregateInputType = {
   unit?: true
   factor?: true
   barcode?: true
+  purchasePrice?: true
+  salePrice?: true
 }
 
 export type UnitConversionMaxAggregateInputType = {
@@ -82,6 +98,8 @@ export type UnitConversionMaxAggregateInputType = {
   unit?: true
   factor?: true
   barcode?: true
+  purchasePrice?: true
+  salePrice?: true
 }
 
 export type UnitConversionCountAggregateInputType = {
@@ -90,6 +108,8 @@ export type UnitConversionCountAggregateInputType = {
   unit?: true
   factor?: true
   barcode?: true
+  purchasePrice?: true
+  salePrice?: true
   _all?: true
 }
 
@@ -185,6 +205,8 @@ export type UnitConversionGroupByOutputType = {
   unit: string
   factor: runtime.Decimal
   barcode: string | null
+  purchasePrice: bigint | null
+  salePrice: bigint | null
   _count: UnitConversionCountAggregateOutputType | null
   _avg: UnitConversionAvgAggregateOutputType | null
   _sum: UnitConversionSumAggregateOutputType | null
@@ -216,6 +238,8 @@ export type UnitConversionWhereInput = {
   unit?: Prisma.StringFilter<"UnitConversion"> | string
   factor?: Prisma.DecimalFilter<"UnitConversion"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: Prisma.StringNullableFilter<"UnitConversion"> | string | null
+  purchasePrice?: Prisma.BigIntNullableFilter<"UnitConversion"> | bigint | number | null
+  salePrice?: Prisma.BigIntNullableFilter<"UnitConversion"> | bigint | number | null
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
 }
 
@@ -225,6 +249,8 @@ export type UnitConversionOrderByWithRelationInput = {
   unit?: Prisma.SortOrder
   factor?: Prisma.SortOrder
   barcode?: Prisma.SortOrderInput | Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  salePrice?: Prisma.SortOrderInput | Prisma.SortOrder
   product?: Prisma.ProductOrderByWithRelationInput
 }
 
@@ -238,6 +264,8 @@ export type UnitConversionWhereUniqueInput = Prisma.AtLeast<{
   unit?: Prisma.StringFilter<"UnitConversion"> | string
   factor?: Prisma.DecimalFilter<"UnitConversion"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: Prisma.StringNullableFilter<"UnitConversion"> | string | null
+  purchasePrice?: Prisma.BigIntNullableFilter<"UnitConversion"> | bigint | number | null
+  salePrice?: Prisma.BigIntNullableFilter<"UnitConversion"> | bigint | number | null
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
 }, "id" | "productId_unit">
 
@@ -247,6 +275,8 @@ export type UnitConversionOrderByWithAggregationInput = {
   unit?: Prisma.SortOrder
   factor?: Prisma.SortOrder
   barcode?: Prisma.SortOrderInput | Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  salePrice?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UnitConversionCountOrderByAggregateInput
   _avg?: Prisma.UnitConversionAvgOrderByAggregateInput
   _max?: Prisma.UnitConversionMaxOrderByAggregateInput
@@ -263,6 +293,8 @@ export type UnitConversionScalarWhereWithAggregatesInput = {
   unit?: Prisma.StringWithAggregatesFilter<"UnitConversion"> | string
   factor?: Prisma.DecimalWithAggregatesFilter<"UnitConversion"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: Prisma.StringNullableWithAggregatesFilter<"UnitConversion"> | string | null
+  purchasePrice?: Prisma.BigIntNullableWithAggregatesFilter<"UnitConversion"> | bigint | number | null
+  salePrice?: Prisma.BigIntNullableWithAggregatesFilter<"UnitConversion"> | bigint | number | null
 }
 
 export type UnitConversionCreateInput = {
@@ -270,6 +302,8 @@ export type UnitConversionCreateInput = {
   unit: string
   factor: runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: string | null
+  purchasePrice?: bigint | number | null
+  salePrice?: bigint | number | null
   product: Prisma.ProductCreateNestedOneWithoutUnitsInput
 }
 
@@ -279,6 +313,8 @@ export type UnitConversionUncheckedCreateInput = {
   unit: string
   factor: runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: string | null
+  purchasePrice?: bigint | number | null
+  salePrice?: bigint | number | null
 }
 
 export type UnitConversionUpdateInput = {
@@ -286,6 +322,8 @@ export type UnitConversionUpdateInput = {
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchasePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  salePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   product?: Prisma.ProductUpdateOneRequiredWithoutUnitsNestedInput
 }
 
@@ -295,6 +333,8 @@ export type UnitConversionUncheckedUpdateInput = {
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchasePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  salePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type UnitConversionCreateManyInput = {
@@ -303,6 +343,8 @@ export type UnitConversionCreateManyInput = {
   unit: string
   factor: runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: string | null
+  purchasePrice?: bigint | number | null
+  salePrice?: bigint | number | null
 }
 
 export type UnitConversionUpdateManyMutationInput = {
@@ -310,6 +352,8 @@ export type UnitConversionUpdateManyMutationInput = {
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchasePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  salePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type UnitConversionUncheckedUpdateManyInput = {
@@ -318,6 +362,8 @@ export type UnitConversionUncheckedUpdateManyInput = {
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchasePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  salePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type UnitConversionListRelationFilter = {
@@ -341,10 +387,14 @@ export type UnitConversionCountOrderByAggregateInput = {
   unit?: Prisma.SortOrder
   factor?: Prisma.SortOrder
   barcode?: Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
+  salePrice?: Prisma.SortOrder
 }
 
 export type UnitConversionAvgOrderByAggregateInput = {
   factor?: Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
+  salePrice?: Prisma.SortOrder
 }
 
 export type UnitConversionMaxOrderByAggregateInput = {
@@ -353,6 +403,8 @@ export type UnitConversionMaxOrderByAggregateInput = {
   unit?: Prisma.SortOrder
   factor?: Prisma.SortOrder
   barcode?: Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
+  salePrice?: Prisma.SortOrder
 }
 
 export type UnitConversionMinOrderByAggregateInput = {
@@ -361,10 +413,14 @@ export type UnitConversionMinOrderByAggregateInput = {
   unit?: Prisma.SortOrder
   factor?: Prisma.SortOrder
   barcode?: Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
+  salePrice?: Prisma.SortOrder
 }
 
 export type UnitConversionSumOrderByAggregateInput = {
   factor?: Prisma.SortOrder
+  purchasePrice?: Prisma.SortOrder
+  salePrice?: Prisma.SortOrder
 }
 
 export type UnitConversionCreateNestedManyWithoutProductInput = {
@@ -409,11 +465,21 @@ export type UnitConversionUncheckedUpdateManyWithoutProductNestedInput = {
   deleteMany?: Prisma.UnitConversionScalarWhereInput | Prisma.UnitConversionScalarWhereInput[]
 }
 
+export type NullableBigIntFieldUpdateOperationsInput = {
+  set?: bigint | number | null
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
+}
+
 export type UnitConversionCreateWithoutProductInput = {
   id?: string
   unit: string
   factor: runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: string | null
+  purchasePrice?: bigint | number | null
+  salePrice?: bigint | number | null
 }
 
 export type UnitConversionUncheckedCreateWithoutProductInput = {
@@ -421,6 +487,8 @@ export type UnitConversionUncheckedCreateWithoutProductInput = {
   unit: string
   factor: runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: string | null
+  purchasePrice?: bigint | number | null
+  salePrice?: bigint | number | null
 }
 
 export type UnitConversionCreateOrConnectWithoutProductInput = {
@@ -458,6 +526,8 @@ export type UnitConversionScalarWhereInput = {
   unit?: Prisma.StringFilter<"UnitConversion"> | string
   factor?: Prisma.DecimalFilter<"UnitConversion"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: Prisma.StringNullableFilter<"UnitConversion"> | string | null
+  purchasePrice?: Prisma.BigIntNullableFilter<"UnitConversion"> | bigint | number | null
+  salePrice?: Prisma.BigIntNullableFilter<"UnitConversion"> | bigint | number | null
 }
 
 export type UnitConversionCreateManyProductInput = {
@@ -465,6 +535,8 @@ export type UnitConversionCreateManyProductInput = {
   unit: string
   factor: runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: string | null
+  purchasePrice?: bigint | number | null
+  salePrice?: bigint | number | null
 }
 
 export type UnitConversionUpdateWithoutProductInput = {
@@ -472,6 +544,8 @@ export type UnitConversionUpdateWithoutProductInput = {
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchasePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  salePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type UnitConversionUncheckedUpdateWithoutProductInput = {
@@ -479,6 +553,8 @@ export type UnitConversionUncheckedUpdateWithoutProductInput = {
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchasePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  salePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type UnitConversionUncheckedUpdateManyWithoutProductInput = {
@@ -486,6 +562,8 @@ export type UnitConversionUncheckedUpdateManyWithoutProductInput = {
   unit?: Prisma.StringFieldUpdateOperationsInput | string
   factor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchasePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  salePrice?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 
@@ -496,6 +574,8 @@ export type UnitConversionSelect<ExtArgs extends runtime.Types.Extensions.Intern
   unit?: boolean
   factor?: boolean
   barcode?: boolean
+  purchasePrice?: boolean
+  salePrice?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["unitConversion"]>
 
@@ -505,6 +585,8 @@ export type UnitConversionSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   unit?: boolean
   factor?: boolean
   barcode?: boolean
+  purchasePrice?: boolean
+  salePrice?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["unitConversion"]>
 
@@ -514,6 +596,8 @@ export type UnitConversionSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   unit?: boolean
   factor?: boolean
   barcode?: boolean
+  purchasePrice?: boolean
+  salePrice?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["unitConversion"]>
 
@@ -523,9 +607,11 @@ export type UnitConversionSelectScalar = {
   unit?: boolean
   factor?: boolean
   barcode?: boolean
+  purchasePrice?: boolean
+  salePrice?: boolean
 }
 
-export type UnitConversionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "unit" | "factor" | "barcode", ExtArgs["result"]["unitConversion"]>
+export type UnitConversionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "unit" | "factor" | "barcode" | "purchasePrice" | "salePrice", ExtArgs["result"]["unitConversion"]>
 export type UnitConversionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }
@@ -547,6 +633,11 @@ export type $UnitConversionPayload<ExtArgs extends runtime.Types.Extensions.Inte
     unit: string
     factor: runtime.Decimal
     barcode: string | null
+    /**
+     * Prix d'achat et de vente propres au conditionnement (sinon prix unitaire × contenance).
+     */
+    purchasePrice: bigint | null
+    salePrice: bigint | null
   }, ExtArgs["result"]["unitConversion"]>
   composites: {}
 }
@@ -976,6 +1067,8 @@ export interface UnitConversionFieldRefs {
   readonly unit: Prisma.FieldRef<"UnitConversion", 'String'>
   readonly factor: Prisma.FieldRef<"UnitConversion", 'Decimal'>
   readonly barcode: Prisma.FieldRef<"UnitConversion", 'String'>
+  readonly purchasePrice: Prisma.FieldRef<"UnitConversion", 'BigInt'>
+  readonly salePrice: Prisma.FieldRef<"UnitConversion", 'BigInt'>
 }
     
 
